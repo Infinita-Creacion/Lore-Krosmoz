@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-translate="title">Guías del Krosmoz</title>
+    <title>Guías del Krosmoz</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -131,61 +131,12 @@
             font-weight: bold;
         }
         
-        /* Selector de idiomas - Versión limpia */
-        .dropdown-language {
-            position: relative;
-            display: inline-block;
-        }
 
-        .dropdown-language > a {
-            display: block;
-            padding: 15px 20px;
-            color: white;
-            text-decoration: none;
-            background-color: rgba(0, 0, 0, 0.2);
-            border-radius: 10px;
-            transition: all 0.3s ease;
-            font-weight: bold;
-            cursor: pointer;
-        }
 
-        .dropdown-language:hover > a {
-            background-color: rgba(0, 0, 0, 0.4);
-        }
 
-        .language-dropdown {
-            display: none;
-            position: absolute;
-            background-color: #d35400;
-            min-width: 60px;
-            box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
-            z-index: 1001;
-            border-radius: 0 0 10px 10px;
-            padding: 0;
-            margin: 0;
-            list-style: none;
-            left: 0;
-            top: 100%;
-        }
 
-        .language-dropdown a {
-            color: white;
-            padding: 12px 16px;
-            text-decoration: none;
-            display: block;
-            font-weight: bold;
-            transition: background 0.3s;
-            text-align: center;
-            border: none !important;
-        }
 
-        .language-dropdown a:hover {
-            background-color: rgba(0, 0, 0, 0.3);
-        }
 
-        .dropdown-language:hover .language-dropdown {
-            display: block;
-        }
         
         /* Estilos para el botón de modo oscuro */
         .dark-mode-toggle > a {
@@ -251,18 +202,8 @@
             background-blend-mode: multiply;
         }
 
-        .dark-mode .language-dropdown {
-            background-color: #333;
-            box-shadow: 0px 4px 8px rgba(255,255,255,0.1);
-        }
 
-        .dark-mode .language-dropdown a {
-            color: #fff;
-        }
 
-        .dark-mode .language-dropdown a:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-        }
 
         /* Responsive */
         @media (max-width: 768px) {
@@ -314,20 +255,8 @@
                 max-height: 300px;
             }
             
-            .dropdown-language {
-                width: 100%;
-            }
     
-            .dropdown-language > a {
-                border-radius: 0;
-                border-bottom: 1px solid #b34700;
-                background-color: transparent;
-            }
     
-            .language-dropdown {
-                width: 100%;
-                border-radius: 0;
-            }
             
             .dark-mode-toggle {
                 width: 100%;
@@ -343,25 +272,17 @@
 </head>
 <body>
     <header>
-        <h1 data-translate="title">Guías del Krosmoz</h1>
+        <h1>Guías del Krosmoz</h1>
         <nav class="navbar">
             <div class="container">
                  <div class="hamburger" id="hamburger">&#9776;</div>
                 <ul class="menu" id="menu">
-                    <li><a href="testmethodindex.html" data-translate="nav.home">Inicio</a></li>
-                    <li><a href="testmethodmisiones.html" data-translate="nav.quests">Misiones</a></li>
-                    <li><a href="#" data-translate="nav.dungeons">Mazmorras</a></li>
-                    <li><a href="#" data-translate="nav.optimization">Optimización</a></li>
-                    <li><a href="#" data-translate="nav.crafts">Oficios</a></li>
-                    <li><a href="#" data-translate="nav.misc">Varios</a></li>
-                    <!-- Nuevo botón de idioma integrado en el menú -->
-                    <li class="dropdown-language">
-                        <a href="#" id="currentLanguage">ES</a>
-                        <ul class="language-dropdown">
-                            <li><a href="#" data-lang="es">ES</a></li>
-                            <li><a href="#" data-lang="pt">PT</a></li>
-                            <li><a href="#" data-lang="en">EN</a></li>
-                        </ul>
+                    <li><a href="testmethodindex.html">Inicio</a></li>
+                    <li><a href="testmethodmisiones.html">Misiones</a></li>
+                    <li><a href="#">Mazmorras</a></li>
+                    <li><a href="#">Optimización</a></li>
+                    <li><a href="#">Oficios</a></li>
+                    <li><a href="#">Varios</a></li>
                     <li class="dark-mode-toggle">
                         <a href="#" id="darkModeToggle">🌙</a>
                     </li>
@@ -373,82 +294,31 @@
         <section>
             <div class="chapter">
                 <a href="verano.html"><img src="verano.png"></a>
-                <a href="verano.html" data-translate="chapter.verano">Evento de Verano</a>
-                <span class="new" data-translate="new">NUEVO</span>
+                <a href="verano.html">Evento de Verano - La Älmädräbä</a>
+                <span class="new">NUEVO</span>
             </div>
             <div class="chapter">
                 <a href="testmethod.html"><img src="9536a6485dac2ffdfcc591f8dfd1caf4.png"></a>
-                <a href="testmethod.html" data-translate="chapter.Rii">Rii</a>
-                <span class="new" data-translate="new">NUEVO</span>
+                <a href="testmethod.html">Rii</a>
+                <span class="new">NUEVO</span>
             </div>
             <div class="chapter">
                 <a href="testmethodcronologia.html"><img src="kroz.jpg"></a>
-                <a href="testmethodcronologia.html" data-translate="chapter.Cronología">Cronología</a>
-                <span class="new" data-translate="new">NUEVO</span>
+                <a href="testmethodcronologia.html">Cronología</a>
+                <span class="new">NUEVO</span>
             </div>
             <div class="chapter">
                 <a href="testmethodmisiones.html"><img src="world.png"></a>
-                <a href="testmethodmisiones.html" data-translate="chapter.mision">Misiones</a>
-                <span class="new" data-translate="new">NUEVO</span>
+                <a href="testmethodmisiones.html">Misiones</a>
+                <span class="new">NUEVO</span>
             </div>
             
         </section>
     </main>
 
     <script>
-        // ==================== SISTEMA DE TRADUCCIÓN ====================
-        const translations = {
-            es: {
-                "title": "Guías del Krosmoz",
-                "nav.drop_dofus": "Calc Drop Dofus",
-                "nav.drop_wakfu": "Calc Drop Wakfu",
-                "nav.home": "Inicio",
-                "nav.quests": "Misiones",
-                "nav.dungeons": "Mazmorras",
-                "nav.optimization": "Optimización",
-                "nav.crafts": "Oficios",
-                "nav.misc": "Varios",
-                "chapter.Rii": "Rii",
-                "chapter.Cronología": "Cronología",
-                "chapter.mision": "Misiones",
-                "chapter.verano": "Evento de Verano - La Älmädräbä",
-                "new": "NUEVO"
-            },
-            pt: {
-                "title": "Guias do Krosmoz",
-                "nav.drop_dofus": "Calc Drop Dofus",
-                "nav.drop_wakfu": "Calc Drop Wakfu",
-                "nav.home": "Início",
-                "nav.quests": "Missões",
-                "nav.dungeons": "Masmorras",
-                "nav.optimization": "Otimização",
-                "nav.crafts": "Profissões",
-                "nav.misc": "Vários",
-                "chapter.Rii": "Rii",
-                "chapter.Cronología": "Cronologia",
-                "chapter.wakfu_t3": "Wakfu Temporada 3",
-                "chapter.verano": "Evento de Verão - Älmadräva",
-                "new": "NOVO"
-            },
-            en: {
-                "title": "Krosmoz Guides",
-                "nav.drop_dofus": "Dofus Drop Calc",
-                "nav.drop_wakfu": "Wakfu Drop Calc",
-                "nav.home": "Home",
-                "nav.quests": "Quests",
-                "nav.dungeons": "Dungeons",
-                "nav.optimization": "Optimization",
-                "nav.crafts": "Professions",
-                "nav.misc": "Miscellaneous",
-                "chapter.Rii": "Rii",
-                "chapter.Cronología": "Chronology",
-                "chapter.mision": "mission",
-                "chapter.verano": "Summer Event - La Mädrague",
-                "new": "NEW"
-            }
-        };
 
-        // ==================== FUNCIONALIDADES ====================
+    // ==================== FUNCIONALIDADES ====================
 
         // Menú hamburguesa para móviles
         document.getElementById('hamburger').addEventListener('click', function() {
@@ -456,38 +326,8 @@
             menu.classList.toggle('show');
         });
 
-        // ==================== SISTEMA DE TRADUCCIÓN ====================
-    
-        // Sistema de cambio de idioma
-        let currentLanguage = localStorage.getItem('selectedLanguage') || 'es';
-    
-        function translatePage(lang) {
-            currentLanguage = lang;
-            // Guardar el idioma en localStorage
-            localStorage.setItem('selectedLanguage', lang);
-        
-            // Traducir textos normales
-            document.querySelectorAll('[data-translate]').forEach(element => {
-                const key = element.getAttribute('data-translate');
-                if (translations[lang] && translations[lang][key]) {
-                    element.textContent = translations[lang][key];
-                }
-            });
 
-            // Actualizar botón principal
-            document.getElementById('currentLanguage').textContent = lang.toUpperCase();
-            document.documentElement.lang = lang;
-        }
-
-        // Selector de idiomas
-        document.querySelectorAll('.language-dropdown a[data-lang]').forEach(item => {
-            item.addEventListener('click', function(e) {
-                e.preventDefault();
-                translatePage(this.getAttribute('data-lang'));
-            });
-        });
-
-        // Modo oscuro
+    // Modo oscuro
         const darkModeToggle = document.getElementById('darkModeToggle');
         let darkMode = localStorage.getItem('darkMode') === 'true';
 
@@ -513,8 +353,6 @@
             localStorage.setItem('darkMode', darkMode);
         });
 
-        // Inicializar con el idioma guardado o español por defecto
-        translatePage(currentLanguage);
     </script>
 </body>
 </html>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-translate="title">Guías Misiones Principales</title>
+    <title>Guías Misiones Principales</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -206,60 +206,12 @@
             font-weight: bold;
         }
         
-        .dropdown-language {
-            position: relative;
-            display: inline-block;
-        }
 
-        .dropdown-language > a {
-            display: block;
-            padding: 15px 20px;
-            color: white;
-            text-decoration: none;
-            background-color: rgba(0, 0, 0, 0.2);
-            border-radius: 10px;
-            transition: all 0.3s ease;
-            font-weight: bold;
-            cursor: pointer;
-        }
 
-        .dropdown-language:hover > a {
-            background-color: rgba(0, 0, 0, 0.4);
-        }
 
-        .language-dropdown {
-            display: none;
-            position: absolute;
-            background-color: #d35400;
-            min-width: 60px;
-            box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
-            z-index: 1001;
-            border-radius: 0 0 10px 10px;
-            padding: 0;
-            margin: 0;
-            list-style: none;
-            left: 0;
-            top: 100%;
-        }
 
-        .language-dropdown a {
-            color: white;
-            padding: 12px 16px;
-            text-decoration: none;
-            display: block;
-            font-weight: bold;
-            transition: background 0.3s;
-            text-align: center;
-            border: none !important;
-        }
 
-        .language-dropdown a:hover {
-            background-color: rgba(0, 0, 0, 0.3);
-        }
 
-        .dropdown-language:hover .language-dropdown {
-            display: block;
-        }
         
         .dark-mode-toggle > a {
             display: block;
@@ -348,18 +300,8 @@
             text-shadow: none !important;
         }
         
-        .dark-mode .language-dropdown {
-            background-color: #333;
-            box-shadow: 0px 4px 8px rgba(255,255,255,0.1);
-        }
 
-        .dark-mode .language-dropdown a {
-            color: #fff;
-        }
 
-        .dark-mode .language-dropdown a:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-        }
 
         /* Sidebar de navegación */
         .sidebar-nav {
@@ -522,20 +464,8 @@
                 gap: 12px;
             }
             
-            .dropdown-language {
-                width: 100%;
-            }
     
-            .dropdown-language > a {
-                border-radius: 0;
-                border-bottom: 1px solid #b34700;
-                background-color: transparent;
-            }
     
-            .language-dropdown {
-                width: 100%;
-                border-radius: 0;
-            }
             
             .dark-mode-toggle {
                 width: 100%;
@@ -575,26 +505,18 @@
 </head>
 <body>
     <header>
-        <h1 data-translate="guides.title">Guías Misiones Principales</h1>
+        <h1>Guías Misiones Principales</h1>
         <nav class="navbar">
             <div class="container">
                  <div class="hamburger" id="hamburger">&#9776;</div>
                 <ul class="menu" id="menu">
-                    <li><a href="testmethodindex.html" data-translate="nav.home">Inicio</a></li>
-                    <li><a href="testmethodmisiones.html" data-translate="nav.quests">Misiones</a></li>
-                    <li><a href="#" data-translate="nav.dungeons">Mazmorras</a></li>
-                    <li><a href="#" data-translate="nav.optimization">Optimización</a></li>
-                    <li><a href="#" data-translate="nav.crafts">Oficios</a></li>
-                    <li><a href="#" data-translate="nav.misc">Varios</a></li>
-                    <!-- Nuevo botón de idioma integrado en el menú -->
-                    <li class="dropdown-language">
-                        <a href="#" id="currentLanguage">ES</a>
-                        <ul class="language-dropdown">
-                            <li><a href="#" data-lang="es">ES</a></li>
-                            <li><a href="#" data-lang="pt">PT</a></li>
-                            <li><a href="#" data-lang="en">EN</a></li>
-                        </ul>
-                    </li>
+                    <li><a href="testmethodindex.html">Inicio</a></li>
+                    <li><a href="testmethodmisiones.html">Misiones</a></li>
+                    <li><a href="#">Mazmorras</a></li>
+                    <li><a href="#">Optimización</a></li>
+                    <li><a href="#">Oficios</a></li>
+                    <li><a href="#">Varios</a></li>
+                    
                     <li class="dark-mode-toggle">
                         <a href="#" id="darkModeToggle">🌙</a>
                     </li>
@@ -604,117 +526,117 @@
     </header>
     <main>
       <div class="sidebar-nav" id="sidebarNav">
-            <h3 data-translate="sidebar.title">Navegación</h3>
+            <h3>Navegación</h3>
             <ul>
-                <li><a href="#section-intro" data-translate="sidebar.intro">Introducción</a>
+                <li><a href="#section-intro">Introducción</a>
                     <ul>
-                        <li><a href="#Rii" data-translate="guides.rii">Rii</a></li>
-                        <li><a href="#Astrub" data-translate="guides.astrub">Astrub</a></li>
+                        <li><a href="#Rii">Rii</a></li>
+                        <li><a href="#Astrub">Astrub</a></li>
                     </ul>
                 </li>
                 <li>
-                    <a href="#nations" data-translate="sidebar.nations">Naciones</a>
+                    <a href="#nations">Naciones</a>
                     <ul>
-                        <li><a href="#amakna" data-translate="guides.amakna">Amakna</a></li>
-                        <li><a href="#bonta" data-translate="guides.bonta">Bonta</a></li>
-                        <li><a href="#brakmar" data-translate="guides.brakmar">Brakmar</a></li>
-                        <li><a href="#sufokia" data-translate="guides.sufokia">Sufokia</a></li>
+                        <li><a href="#amakna">Amakna</a></li>
+                        <li><a href="#bonta">Bonta</a></li>
+                        <li><a href="#brakmar">Brakmar</a></li>
+                        <li><a href="#sufokia">Sufokia</a></li>
                     </ul>
                 </li>
                 <li>
-                    <a href="#evento" data-translate="sidebar.evento">Eventos</a>
+                    <a href="#evento">Eventos</a>
                     <ul>
-                        <li><a href="#almadraba" data-translate="guides.almadraba">La Älmädräbä</a></li>
+                        <li><a href="#almadraba">La Älmädräbä</a></li>
                     </ul>
                 </li>
                 <li>
-                    <a href="#divine-dimensions" data-translate="sidebar.divine_dimensions">Dimensiones Divinas</a>
+                    <a href="#divine-dimensions">Dimensiones Divinas</a>
                     <ul>
-                        <li><a href="#dimension-xelor" data-translate="guides.dimension_xelor">Dimensión Xelor</a></li>
+                        <li><a href="#dimension-xelor">Dimensión Xelor</a></li>
                     </ul>
                 </li>
                 <li>
-                    <a href="#mount-zinit" data-translate="sidebar.mount_zinit">Monte Zinit</a>
+                    <a href="#mount-zinit">Monte Zinit</a>
                     <ul>
-                        <li><a href="#Plage-du-Mont-Zenit" data-translate="guides.plage_zinit">Playa del Zinit</a></li>
+                        <li><a href="#Plage-du-Mont-Zenit">Playa del Zinit</a></li>
                     </ul>
                 </li>
             </ul>
         </div>
         <section>
             <div class="quest-container">
-                <h1 data-translate="guides.title">Guías Misiones Principales</h1>
+                <h1>Guías Misiones Principales</h1>
                 
                 <div class="category" id="section-intro">
-                    <h2 data-translate="guides.intro">Introducción</h2>
+                    <h2>Introducción</h2>
                     
                     <div class="quest-row">
                          <a href="testmethod.html"><img src="9536a6485dac2ffdfcc591f8dfd1caf4.png" class="quest-icon" alt="Rii"></a>
-                        <a href="testmethod.html" data-translate="guides.rii">Rii</a>
+                        <a href="testmethod.html">Rii</a>
                         <span class="level-badge">Niv.1</span>
                     </div>
                     
                     <div class="quest-row">
                         <a href="#"><img src="b45f0752975bdcaa7f6c1131d7a47086.jpg" class="quest-icon" alt="Astrub"></a>
-                        <a href="#" data-translate="guides.astrub">Astrub</a>
+                        <a href="#">Astrub</a>
                         <span class="level-badge">Niv.</span>
                     </div>
                 </div>
                 
                 <div class="category" id="nations">
-                    <h2 data-translate="guides.nations">Naciones</h2>
+                    <h2>Naciones</h2>
                     
                     <div class="quest-row">
                         <a href="#"><img src="carrousel-amakna.jpg" class="quest-icon" alt="Amakna"></a>
-                        <a href="#" data-translate="guides.amakna">Amakna</a>
+                        <a href="#">Amakna</a>
                         <span class="level-badge">Niv.</span>
                     </div>
                     
                     <div class="quest-row">
                         <a href="#"><img src="carrousel-bonta.jpg" class="quest-icon" alt="Bonta"></a>
-                        <a href="#" data-translate="guides.bonta">Bonta</a>
+                        <a href="#">Bonta</a>
                         <span class="level-badge">Niv.</span>
                     </div>
                     
                     <div class="quest-row">
                         <a href="#"><img src="carrousel-brakmar-3.jpg" class="quest-icon" alt="Brakmar"></a>
-                        <a href="#" data-translate="guides.brakmar">Brakmar</a>
+                        <a href="#">Brakmar</a>
                         <span class="level-badge">Niv.</span>
                     </div>
                     
                     <div class="quest-row">
                         <a href="#"><img src="carrousel-sufokia.jpg" class="quest-icon" alt="Sufokia"></a>
-                        <a href="#" data-translate="guides.sufokia">Sufokia</a>
+                        <a href="#">Sufokia</a>
                         <span class="level-badge">Niv.</span>
                     </div>
                 </div>
                 
                 <div class="category" id="evento">
-                    <h2 data-translate="guides.evento">Eventos</h2>
+                    <h2>Eventos</h2>
                     
                     <div class="quest-row">
                         <a href="verano.html"><img src="verano.png" class="quest-icon" alt="La Älmädräbä"></a>
-                        <a href="verano.html" data-translate="guides.almadraba">La Älmädräbä</a>
+                        <a href="verano.html">La Älmädräbä</a>
                         <span class="level-badge">Niv.10</span>
                     </div>
                 </div>
                 
                 <div class="category" id="divine-dimensions">
-                    <h2 data-translate="guides.divine_dimensions">Dimensiones Divinas</h2>
+                    <h2>Dimensiones Divinas</h2>
                     
                     <div class="quest-row">
                         <a href="#"><img src="427391.jpg" class="quest-icon" alt="Dimensión Xelor"></a>
-                        <a href="#" data-translate="guides.dimension_xelor">Dimensión Xelor</a>
+                        <a href="#">Dimensión Xelor</a>
                         <span class="level-badge">Niv.</span>
                     </div>
                 </div>
                 
                 <div class="category" id="mount-zinit">
-                    <h2 data-translate="guides.mount_zinit">Monte Zinit</h2>
+                    <h2>Monte Zinit</h2>
                     
                     <div class="quest-row">
                         <a href="#"><img src="661703.jpg" class="quest-icon" alt="Monte Zinit"></a>
-                        <a href="#" data-translate="guides.plage_zinit">Playa del Zinit</a>
+                        <a href="#">Playa del Zinit</a>
                         <span class="level-badge">Niv.</span>
                     </div>
                 </div>
@@ -723,138 +645,10 @@
     </main>
 
     <script>
-        // ==================== SISTEMA DE TRADUCCIÓN ====================
-        const translations = {
-            es: {
-                "title": "Guías Misiones Principales",
-                "guides.title": "Guías Misiones Principales",
-                "guides.intro": "Introducción",
-                "guides.nations": "Naciones",
-                "guides.evento": "Eventos",
-                "guides.divine_dimensions": "Dimensiones Divinas",
-                "guides.mount_zinit": "Monte Zinit",
-                "guides.plage_zinit": "Playa del Zinit",
-                "guides.rii": "Rii",
-                "guides.astrub": "Astrub",
-                "guides.amakna": "Amakna",
-                "guides.bonta": "Bonta",
-                "guides.brakmar": "Brakmar",
-                "guides.sufokia": "Sufokia",
-                "guides.almadraba": "La Älmädräbä",
-                "guides.dimension_xelor": "Dimensión Xelor",
-                "nav.drop_dofus": "Calc Drop Dofus",
-                "nav.drop_wakfu": "Calc Drop Wakfu",
-                "nav.home": "Inicio",
-                "nav.quests": "Misiones",
-                "nav.dungeons": "Mazmorras",
-                "nav.optimization": "Optimización",
-                "nav.crafts": "Oficios",
-                "nav.misc": "Varios",
-                "sidebar.title": "Navegación",
-                "sidebar.intro": "Introducción",
-                "sidebar.nations": "Naciones",
-                "sidebar.evento": "Eventos",
-                "sidebar.divine_dimensions": "Dimensiones Divinas",
-                "sidebar.mount_zinit": "Monte Zinit"
-            },
-            pt: {
-                "title": "Guias Missões Principais",
-                "guides.title": "Guias Missões Principais",
-                "guides.intro": "Introdução",
-                "guides.nations": "Nações",
-                "guides.evento": "Eventos",
-                "guides.divine_dimensions": "Dimensões Divinas",
-                "guides.mount_zinit": "Monte Zinit",
-                "guides.plage_zinit": "Praia do Zinit",
-                "guides.rii": "Rii",
-                "guides.astrub": "Astrub",
-                "guides.amakna": "Amakna",
-                "guides.bonta": "Bonta",
-                "guides.brakmar": "Brakmar",
-                "guides.sufokia": "Sufokia",
-                "guides.almadraba": "Älmadräva",
-                "guides.dimension_xelor": "Dimensão Xelor",
-                "nav.drop_dofus": "Calc Drop Dofus",
-                "nav.drop_wakfu": "Calc Drop Wakfu",
-                "nav.home": "Início",
-                "nav.quests": "Missões",
-                "nav.dungeons": "Masmorras",
-                "nav.optimization": "Otimização",
-                "nav.crafts": "Profissões",
-                "nav.misc": "Vários",
-                "sidebar.title": "Navegação",
-                "sidebar.intro": "Introdução",
-                "sidebar.nations": "Nações",
-                "sidebar.evento": "Eventos",
-                "sidebar.divine_dimensions": "Dimensões Divinas",
-                "sidebar.mount_zinit": "Monte Zinit"
-            },
-            en: {
-                "title": "Main Quest Guides",
-                "guides.title": "Main Quest Guides",
-                "guides.intro": "Introduction",
-                "guides.nations": "Nations",
-                "guides.evento": "Events",
-                "guides.divine_dimensions": "Divine Dimensions",
-                "guides.mount_zinit": "Mount Zinit",
-                "guides.plage_zinit": "Zinit Beach",
-                "guides.rii": "Rii",
-                "guides.astrub": "Astrub",
-                "guides.amakna": "Amakna",
-                "guides.bonta": "Bonta",
-                "guides.brakmar": "Brakmar",
-                "guides.sufokia": "Sufokia",
-                "guides.almadraba": "La Mädrague",
-                "guides.ile_otomai": "Otomai Island",
-                "guides.dimension_xelor": "Xelor Dimension",
-                "nav.drop_dofus": "Dofus Drop Calc",
-                "nav.drop_wakfu": "Wakfu Drop Calc",
-                "nav.home": "Home",
-                "nav.quests": "Quests",
-                "nav.dungeons": "Dungeons",
-                "nav.optimization": "Optimization",
-                "nav.crafts": "Professions",
-                "nav.misc": "Miscellaneous",
-                "sidebar.title": "Navigation",
-                "sidebar.intro": "Introduction",
-                "sidebar.nations": "Nations",
-                "sidebar.evento": "Events",
-                "sidebar.divine_dimensions": "Divine Dimensions",
-                "sidebar.mount_zinit": "Mount Zinit"
-            }
-        };
 
-        // ==================== FUNCIONALIDADES ====================
+    // ==================== FUNCIONALIDADES ====================
 
-        // Sistema de traducción
-        let currentLanguage = localStorage.getItem('selectedLanguage') || 'es';
-
-        function translatePage(lang) {
-            currentLanguage = lang;
-            localStorage.setItem('selectedLanguage', lang);
-            
-            // Traducir textos normales
-            document.querySelectorAll('[data-translate]').forEach(element => {
-                const key = element.getAttribute('data-translate');
-                if (translations[lang] && translations[lang][key]) {
-                    element.textContent = translations[lang][key];
-                }
-            });
-
-            // Actualizar botón de idioma
-            document.getElementById('currentLanguage').textContent = lang.toUpperCase();
-            document.documentElement.lang = lang;
-        }
-
-        // Selector de idiomas
-        document.querySelectorAll('.language-dropdown a[data-lang]').forEach(item => {
-            item.addEventListener('click', function(e) {
-                e.preventDefault();
-                translatePage(this.getAttribute('data-lang'));
-            });
-        });
-
-        // Modo oscuro
+    // Modo oscuro
         const darkModeToggle = document.getElementById('darkModeToggle');
         let darkMode = localStorage.getItem('darkMode') === 'true';
 
@@ -930,8 +724,6 @@
         window.addEventListener('scroll', highlightActiveSection);
         window.addEventListener('load', highlightActiveSection);
 
-        // Inicializar con el idioma guardado o español por defecto
-        translatePage(currentLanguage);
     </script>
 </body>
 </html>
