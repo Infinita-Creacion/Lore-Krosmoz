@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronología</title>
+    <style>
+/* Reset global dinámico y seguro */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    /* Mantiene un tamaño de fuente dinámico y fluido */
+    font-size: clamp(14px, 1vw + 10px, 18px);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+@font-face {
+    font-family: 'DofusAmakna';
+    src: url('./DofusAmaknaLenguage.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.fuente-amakna {
+    font-family: 'DofusAmakna', sans-serif;
+}
+
+header {
+    background-color: #d35400;
+    padding: clamp(10px, 2vw, 20px);
+    text-align: center;
+    color: white;
+}
+
+/* Barra de navegación mejorada */
+.navbar {
+    background-color: #d35400;
+    border-top: 2px solid #b34700;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 0 1%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    max-width: 1200px;
+    width: 95%;
+    margin: 0 auto;
+    border-radius: 30px;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hamburger {
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+    display: none;
+    padding: 10px;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    gap: 5px;
+}
+
+.menu > li > a {
+    display: block;
+    padding: 10px 15px;
+    color: white;
+    text-decoration: none;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.menu > li > a:hover {
+    background-color: rgba(0, 0, 0, 0.4);
+    transform: translateY(-2px);
+}
+
+.menu > li > a img {
+    vertical-align: middle;
+    height: 24px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+main {
+    padding: 0;
+    width: 100%;
+}
+
+section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    background-image: url('430154.jpg');
+    background-size: auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Se cambia fixed por scroll para mejor compatibilidad en móviles */
+    padding: clamp(20px, 5vw, 100px) clamp(10px, 3vw, 20px);
+    width: 100%;
+}
+
+.quest-container {
+    font-style: normal;
+    font-weight: bold;
+    text-shadow: 1px 1px 15px #ffffff, -1px -1px 15px #ffffff;
+    background-color: rgba(255, 255, 255, 0.65);
+    padding: clamp(12px, 3vw, 30px);
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.quest-container h2 {
+    font-weight: bold;
+    text-shadow: 1px 1px 15px #ffffff, -1px -1px 15px #ffffff;
+    color: #27ae60;
+    margin-top: 0;
+    border-bottom: 2px solid #d35400;
+    padding-bottom: 10px;
+    font-size: clamp(1.2rem, 2.5vw, 2rem);
+}
+
+.quest {
+    margin-bottom: 30px;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: clamp(10px, 2.5vw, 20px);
+    border-radius: 5px;
+    border-left: 4px solid #d35400;
+    width: 100%;
+}
+
+.quest a {
+    font-weight: 850;
+    text-shadow: 1px 1px 15px #ffffff, -1px -1px 15px #ffffff;
+    text-decoration: none;
+    color: #e00404;
+    margin-top: 10px;
+    word-break: break-word; /* Evita que los enlaces largos rompan el diseño en pantallas pequeñas */
+}
+
+.quest-header {
+    font-weight: bold;
+    font-size: clamp(1em, 1.5vw, 1.3em);
+    color: #27ae60;
+    margin-bottom: 10px;
+}
+
+.quest-details {
+    line-height: 1.6;
+}
+
+.quest-reward {
+    font-style: italic;
+    text-shadow: 1px 1px 15px #ffffff, -1px -1px 15px #ffffff;
+    font-weight: 850;
+    color: #e00404;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #ccc;
+}
+
+/* Adaptabilidad para Imágenes e Contenido */
+img, video, iframe, table {
+    max-width: 100% !important;
+    height: 500px;
+}
+
+.quest img,
+.quest-container img,
+img[data-translate-src] {
+    max-width: 100%;
+    height: auto;
+    border-radius: 3px;
+    margin: 10px auto;
+    display: block;
+}
+
+.full-width-img {
+    width: 100%;
+    height: auto;
+}
+
+.half-width-img {
+    width: 50%;
+    height: auto;
+}
+
+/* Contenedor de imágenes en flex totalmente responsivo */
+.image-flex-container {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
+.image-flex-container img {
+    flex: 1 1 200px; /* Se ajustan y escalan automáticamente a partir de 200px */
+    max-width: 100%;
+    object-fit: cover;
+}
+
+/* Reproductor de video adaptable automático */
+.sp-embed-player {
+    width: 100%;
+    margin: 2rem 0;
+    position: relative;
+    aspect-ratio: 16/9;
+    height: auto;
+    min-height: auto;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.sp-embed-player iframe {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: none !important;
+}
+
+/* Estilos para el botón de modo oscuro */
+.dark-mode-toggle > a {
+    display: block;
+    padding: 10px;
+    color: white;
+    text-decoration: none;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.dark-mode-toggle:hover > a {
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Estilos para el modo oscuro */
+.dark-mode header { background-color: #1a1a1a; }
+.dark-mode .navbar { background-color: #1a1a1a; border-top: 2px solid #333; }
+.dark-mode .menu > li > a { background-color: rgba(255, 255, 255, 0.1); }
+.dark-mode .menu > li > a:hover { background-color: rgba(255, 255, 255, 0.2); }
+.dark-mode .quest-container { background-color: rgba(0, 0, 0, 0.7); color: #eee; }
+.dark-mode .quest-container h2 { color: #2ecc71; }
+.dark-mode .quest { background-color: rgba(0, 0, 0, 0.3); }
+
+.dark-mode section {
+    background-image: url('430154.jpg');
+    background-color: rgba(0, 0, 0, 0.3);
+    background-blend-mode: multiply;
+}
+
+.dark-mode .quest-container,
+.dark-mode .quest-container h2,
+.dark-mode .quest a,
+.dark-mode .quest-reward,
+.dark-mode .quest-details {
+    text-shadow: none !important;
+}
+
+/* Sidebar de navegación */
+.sidebar-nav {
+    position: fixed;
+    right: 20px;
+    top: 250px;
+    width: clamp(180px, 18vw, 240px);
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    max-height: 70vh;
+    overflow-y: auto;
+    transition: all 0.3s ease;
+    z-index: 999;
+    backdrop-filter: blur(5px);
+}
+
+.sidebar-nav h3 {
+    color: #d35400;
+    margin-top: 0;
+    border-bottom: 2px solid #d35400;
+    padding-bottom: 10px;
+    text-align: center;
+    font-size: 1.2em;
+    margin-bottom: 15px;
+}
+
+.sidebar-nav ul { list-style: none; padding: 0; margin: 0; }
+.sidebar-nav li { margin-bottom: 8px; position: relative; }
+
+.sidebar-nav > ul > li > ul {
+    margin-left: 15px;
+    padding-left: 10px;
+    border-left: 2px solid rgba(211, 84, 0, 0.3);
+}
+
+.sidebar-nav a {
+    color: #333;
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    font-size: 0.9em;
+}
+
+.sidebar-nav a:hover {
+    background-color: rgba(211, 84, 0, 0.2);
+    transform: translateX(5px);
+}
+
+.sidebar-nav a.active {
+    background-color: rgba(211, 84, 0, 0.4);
+    font-weight: bold;
+}
+
+/* Estilos para el modo oscuro en Sidebar */
+.dark-mode .sidebar-nav { background-color: rgba(0, 0, 0, 0.7); color: #eee; }
+.dark-mode .sidebar-nav h3 { color: #2ecc71; border-bottom: 2px solid #2ecc71; }
+.dark-mode .sidebar-nav a { color: #eee; }
+.dark-mode .sidebar-nav a:hover { background-color: rgba(46, 204, 113, 0.2); }
+.dark-mode .sidebar-nav a.active { background-color: rgba(46, 204, 113, 0.4); }
+.dark-mode .sidebar-nav > ul > li > ul { border-left: 2px solid rgba(46, 204, 113, 0.3); }
+
+/* Scrollbar para la sidebar */
+.sidebar-nav::-webkit-scrollbar { width: 6px; }
+.sidebar-nav::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.1); border-radius: 3px; }
+.sidebar-nav::-webkit-scrollbar-thumb { background: #d35400; border-radius: 3px; }
+.dark-mode .sidebar-nav::-webkit-scrollbar-thumb { background: #2ecc71; }
+
+/* ENLACES ROJOS */
+.quest-container a,
+.quest-container a:link,
+.quest-container a:visited,
+.quest-container a:hover,
+.quest-container a:active,
+.quest-container a:focus,
+.quest p a,
+.quest p a:link,
+.quest p a:visited,
+.quest p a:hover,
+.quest p a:active,
+.quest p a:focus {
+    color: #e00404 !important;
+    text-decoration: none !important;
+    text-shadow: 1px 1px 15px #ffffff, -1px -1px 15px #ffffff !important;
+    font-weight: 850 !important;
+}
+
+.dark-mode .quest-container a,
+.dark-mode .quest-container a:link,
+.dark-mode .quest-container a:visited,
+.dark-mode .quest-container a:hover,
+.dark-mode .quest-container a:active,
+.dark-mode .quest-container a:focus,
+.dark-mode .quest p a,
+.dark-mode .quest p a:link,
+.dark-mode .quest p a:visited,
+.dark-mode .quest p a:hover,
+.dark-mode .quest p a:active,
+.dark-mode .quest p a:focus {
+    color: #e00404 !important;
+    text-shadow: none !important;
+}
+
+/* Reglas Responsive y Ocultamiento de Elementos en Tablets y Móviles */
+@media (max-width: 1024px) {
+    .sidebar-nav {
+        display: none !important; /* Oculta la barra lateral para evitar que sobreponga o reduzca el contenido principal */
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        width: 100%;
+        border-radius: 0;
+    }
+    
+    .hamburger {
+        display: block;
+    }
+    
+    .menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+    }
+    
+    .menu.show {
+        display: flex;
+    }
+    
+    .menu > li {
+        width: 100%;
+    }
+    
+    .menu > li > a {
+        border-radius: 0;
+        border-bottom: 1px solid #b34700;
+        background-color: transparent;
+    }
+    
+    .dropdown-content {
+        position: static;
+        box-shadow: none;
+        background-color: rgba(0, 0, 0, 0.1);
+    }
+    
+    .half-width-img {
+        width: 100%;
+    }
+
+    .dark-mode-toggle {
+        width: 100%;
+    }
+
+    .dark-mode-toggle > a {
+        border-radius: 0;
+        border-bottom: 1px solid #333;
+        background-color: transparent;
+    }
+}
+</style>
+</head>
+<body>
+    <header>
+        <h1>Guía de Astrub</h1>
+        <nav class="navbar">
+            <div class="container">
+                 <div class="hamburger" id="hamburger">&#9776;</div>
+                <ul class="menu" id="menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="misiones.html">Misiones</a></li>
+                    <li><a href="#">Mazmorras</a></li>
+                    <li><a href="#">Optimización</a></li>
+                    <li><a href="#">Oficios</a></li>
+                    <li><a href="#">Varios</a></li>
+                    <li class="dark-mode-toggle">
+    <a href="#" id="darkModeToggle">🌙</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main>
+      <div class="sidebar-nav" id="sidebarNav">
+            <h3>Navegación</h3>
+            <ul>
+                <li><a href="#section-intro">Astrub, ciudad de los mercenarios</a></li>
+                <li>
+                    <ul>
+                        <li><a href="#subquest1"> Bases del combate</a></li>
+                        <li><a href="#subquest2"> Bases del ecosistema</a></li>
+                        <li><a href="#otomai">Busqueda en el pasado</a></li>
+                        <li><a href="#santuario"> Enfrentarse a un guardián de mazmorra </a></li>
+                        <li><a href="#logro">Logro Encarnado guerrero</a></li>
+                        <li><a href="#astrub">Llegar al Mundo de los Doce</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <section>
+            <div class="quest-container">
+                <center><h2 id="section-intro">Astrub - Inicio de la aventura</h2></center>
+                
+                <center><p>
+                <img src="01Rii\20.png" >
+                    <p> Atentamente: Drarios </p></center>
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.querySelectorAll('.sidebar-nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        function highlightActiveSection() {
+            const sections = document.querySelectorAll('.quest-container [id]');
+            const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+            let currentActive = null;
+            
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= 100 && rect.bottom >= 100) {
+                    currentActive = '#' + section.id;
+                }
+            });
+            
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === currentActive) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', highlightActiveSection);
+        window.addEventListener('load', highlightActiveSection);
+
+        const hamburger = document.getElementById('hamburger');
+        const menu = document.getElementById('menu');
+
+        if (hamburger && menu) {
+            hamburger.addEventListener('click', function() {
+                menu.classList.toggle('show');
+            });
+        }
+
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        let darkMode = localStorage.getItem('darkMode') === 'true';
+
+        if (darkMode) {
+            document.body.classList.add('dark-mode');
+            darkModeToggle.textContent = '☀️';
+        }
+
+        darkModeToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            darkMode = !darkMode;
+            
+            if (darkMode) {
+                document.body.classList.add('dark-mode');
+                this.textContent = '☀️';
+            } else {
+                document.body.classList.remove('dark-mode');
+                this.textContent = '🌙';
+            }
+            
+            localStorage.setItem('darkMode', darkMode);
+        });
+    </script>
+</body>
+</html>

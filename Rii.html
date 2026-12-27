@@ -4,613 +4,479 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guía de Rii</title>
+    <title>Cronología</title>
     <style>
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f4f4;
-        color: #333;
-        margin: 0;
-        padding: 0;
+/* Reset global dinámico y seguro */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    /* Mantiene un tamaño de fuente dinámico y fluido */
+    font-size: clamp(14px, 1vw + 10px, 18px);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+@font-face {
+    font-family: 'DofusAmakna';
+    src: url('./DofusAmaknaLenguage.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.fuente-amakna {
+    font-family: 'DofusAmakna', sans-serif;
+}
+
+header {
+    background-color: #d35400;
+    padding: clamp(10px, 2vw, 20px);
+    text-align: center;
+    color: white;
+}
+
+/* Barra de navegación mejorada */
+.navbar {
+    background-color: #d35400;
+    border-top: 2px solid #b34700;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 0 1%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    max-width: 1200px;
+    width: 95%;
+    margin: 0 auto;
+    border-radius: 30px;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hamburger {
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+    display: none;
+    padding: 10px;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    gap: 5px;
+}
+
+.menu > li > a {
+    display: block;
+    padding: 10px 15px;
+    color: white;
+    text-decoration: none;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.menu > li > a:hover {
+    background-color: rgba(0, 0, 0, 0.4);
+    transform: translateY(-2px);
+}
+
+.menu > li > a img {
+    vertical-align: middle;
+    height: 24px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+main {
+    padding: 0;
+    width: 100%;
+}
+
+section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    background-image: url('430154.jpg');
+    background-size: auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Se cambia fixed por scroll para mejor compatibilidad en móviles */
+    padding: clamp(20px, 5vw, 100px) clamp(10px, 3vw, 20px);
+    width: 100%;
+}
+
+.quest-container {
+    font-style: normal;
+    font-weight: bold;
+    text-shadow: 1px 1px 15px #ffffff, -1px -1px 15px #ffffff;
+    background-color: rgba(255, 255, 255, 0.65);
+    padding: clamp(12px, 3vw, 30px);
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.quest-container h2 {
+    font-weight: bold;
+    text-shadow: 1px 1px 15px #ffffff, -1px -1px 15px #ffffff;
+    color: #27ae60;
+    margin-top: 0;
+    border-bottom: 2px solid #d35400;
+    padding-bottom: 10px;
+    font-size: clamp(1.2rem, 2.5vw, 2rem);
+}
+
+.quest {
+    margin-bottom: 30px;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: clamp(10px, 2.5vw, 20px);
+    border-radius: 5px;
+    border-left: 4px solid #d35400;
+    width: 100%;
+}
+
+.quest a {
+    font-weight: 850;
+    text-shadow: 1px 1px 15px #ffffff, -1px -1px 15px #ffffff;
+    text-decoration: none;
+    color: #e00404;
+    margin-top: 10px;
+    word-break: break-word; /* Evita que los enlaces largos rompan el diseño en pantallas pequeñas */
+}
+
+.quest-header {
+    font-weight: bold;
+    font-size: clamp(1em, 1.5vw, 1.3em);
+    color: #27ae60;
+    margin-bottom: 10px;
+}
+
+.quest-details {
+    line-height: 1.6;
+}
+
+.quest-reward {
+    font-style: italic;
+    text-shadow: 1px 1px 15px #ffffff, -1px -1px 15px #ffffff;
+    font-weight: 850;
+    color: #e00404;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #ccc;
+}
+
+/* Adaptabilidad para Imágenes e Contenido */
+img, video, iframe, table {
+    max-width: 100% !important;
+    height: 500px;
+}
+
+.quest img,
+.quest-container img,
+img[data-translate-src] {
+    max-width: 100%;
+    height: auto;
+    border-radius: 3px;
+    margin: 10px auto;
+    display: block;
+}
+
+.full-width-img {
+    width: 100%;
+    height: auto;
+}
+
+.half-width-img {
+    width: 50%;
+    height: auto;
+}
+
+/* Contenedor de imágenes en flex totalmente responsivo */
+.image-flex-container {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
+.image-flex-container img {
+    flex: 1 1 200px; /* Se ajustan y escalan automáticamente a partir de 200px */
+    max-width: 100%;
+    object-fit: cover;
+}
+
+/* Reproductor de video adaptable automático */
+.sp-embed-player {
+    width: 100%;
+    margin: 2rem 0;
+    position: relative;
+    aspect-ratio: 16/9;
+    height: auto;
+    min-height: auto;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.sp-embed-player iframe {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: none !important;
+}
+
+/* Estilos para el botón de modo oscuro */
+.dark-mode-toggle > a {
+    display: block;
+    padding: 10px;
+    color: white;
+    text-decoration: none;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.dark-mode-toggle:hover > a {
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Estilos para el modo oscuro */
+.dark-mode header { background-color: #1a1a1a; }
+.dark-mode .navbar { background-color: #1a1a1a; border-top: 2px solid #333; }
+.dark-mode .menu > li > a { background-color: rgba(255, 255, 255, 0.1); }
+.dark-mode .menu > li > a:hover { background-color: rgba(255, 255, 255, 0.2); }
+.dark-mode .quest-container { background-color: rgba(0, 0, 0, 0.7); color: #eee; }
+.dark-mode .quest-container h2 { color: #2ecc71; }
+.dark-mode .quest { background-color: rgba(0, 0, 0, 0.3); }
+
+.dark-mode section {
+    background-image: url('430154.jpg');
+    background-color: rgba(0, 0, 0, 0.3);
+    background-blend-mode: multiply;
+}
+
+.dark-mode .quest-container,
+.dark-mode .quest-container h2,
+.dark-mode .quest a,
+.dark-mode .quest-reward,
+.dark-mode .quest-details {
+    text-shadow: none !important;
+}
+
+/* Sidebar de navegación */
+.sidebar-nav {
+    position: fixed;
+    right: 20px;
+    top: 250px;
+    width: clamp(180px, 18vw, 240px);
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    max-height: 70vh;
+    overflow-y: auto;
+    transition: all 0.3s ease;
+    z-index: 999;
+    backdrop-filter: blur(5px);
+}
+
+.sidebar-nav h3 {
+    color: #d35400;
+    margin-top: 0;
+    border-bottom: 2px solid #d35400;
+    padding-bottom: 10px;
+    text-align: center;
+    font-size: 1.2em;
+    margin-bottom: 15px;
+}
+
+.sidebar-nav ul { list-style: none; padding: 0; margin: 0; }
+.sidebar-nav li { margin-bottom: 8px; position: relative; }
+
+.sidebar-nav > ul > li > ul {
+    margin-left: 15px;
+    padding-left: 10px;
+    border-left: 2px solid rgba(211, 84, 0, 0.3);
+}
+
+.sidebar-nav a {
+    color: #333;
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    font-size: 0.9em;
+}
+
+.sidebar-nav a:hover {
+    background-color: rgba(211, 84, 0, 0.2);
+    transform: translateX(5px);
+}
+
+.sidebar-nav a.active {
+    background-color: rgba(211, 84, 0, 0.4);
+    font-weight: bold;
+}
+
+/* Estilos para el modo oscuro en Sidebar */
+.dark-mode .sidebar-nav { background-color: rgba(0, 0, 0, 0.7); color: #eee; }
+.dark-mode .sidebar-nav h3 { color: #2ecc71; border-bottom: 2px solid #2ecc71; }
+.dark-mode .sidebar-nav a { color: #eee; }
+.dark-mode .sidebar-nav a:hover { background-color: rgba(46, 204, 113, 0.2); }
+.dark-mode .sidebar-nav a.active { background-color: rgba(46, 204, 113, 0.4); }
+.dark-mode .sidebar-nav > ul > li > ul { border-left: 2px solid rgba(46, 204, 113, 0.3); }
+
+/* Scrollbar para la sidebar */
+.sidebar-nav::-webkit-scrollbar { width: 6px; }
+.sidebar-nav::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.1); border-radius: 3px; }
+.sidebar-nav::-webkit-scrollbar-thumb { background: #d35400; border-radius: 3px; }
+.dark-mode .sidebar-nav::-webkit-scrollbar-thumb { background: #2ecc71; }
+
+/* ENLACES ROJOS */
+.quest-container a,
+.quest-container a:link,
+.quest-container a:visited,
+.quest-container a:hover,
+.quest-container a:active,
+.quest-container a:focus,
+.quest p a,
+.quest p a:link,
+.quest p a:visited,
+.quest p a:hover,
+.quest p a:active,
+.quest p a:focus {
+    color: #e00404 !important;
+    text-decoration: none !important;
+    text-shadow: 1px 1px 15px #ffffff, -1px -1px 15px #ffffff !important;
+    font-weight: 850 !important;
+}
+
+.dark-mode .quest-container a,
+.dark-mode .quest-container a:link,
+.dark-mode .quest-container a:visited,
+.dark-mode .quest-container a:hover,
+.dark-mode .quest-container a:active,
+.dark-mode .quest-container a:focus,
+.dark-mode .quest p a,
+.dark-mode .quest p a:link,
+.dark-mode .quest p a:visited,
+.dark-mode .quest p a:hover,
+.dark-mode .quest p a:active,
+.dark-mode .quest p a:focus {
+    color: #e00404 !important;
+    text-shadow: none !important;
+}
+
+/* Reglas Responsive y Ocultamiento de Elementos en Tablets y Móviles */
+@media (max-width: 1024px) {
+    .sidebar-nav {
+        display: none !important; /* Oculta la barra lateral para evitar que sobreponga o reduzca el contenido principal */
     }
-    header {
-        background-color: #d35400;
-        padding: 1px;
-        text-align: center;
-        color: white;
-    }
-    
-    /* Barra de navegación mejorada */
+}
+
+@media (max-width: 768px) {
     .navbar {
-        background-color: #d35400;
-        border-top: 2px solid #b34700;
-        position: sticky;
-        top: 0;
-        z-index: 1000;
-        padding: 0 0.1%;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-        transition: all 0.3s ease;
-        max-width: 1200px;
-        margin: 0 auto;
-        border-radius: 30px 30px 30px 30px;
-    }
-    
-    .container {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        flex-wrap: wrap;
-        max-width: 1200px;
-        margin: 0 auto;
+        width: 100%;
+        border-radius: 0;
     }
     
     .hamburger {
-        font-size: 28px;
-        color: white;
-        cursor: pointer;
-        display: none;
-        padding: 10px;
+        display: block;
     }
     
     .menu {
-        list-style: none;
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+    }
+    
+    .menu.show {
         display: flex;
-        margin: 0;
-        padding: 0;
-        gap: 5px;
+    }
+    
+    .menu > li {
+        width: 100%;
     }
     
     .menu > li > a {
-        display: block;
-        padding: 10px 15px;
-        color: white;
-        text-decoration: none;
-        background-color: rgba(0, 0, 0, 0.2);
-        border-radius: 4px;
-        transition: all 0.3s ease;
-        font-weight: bold;
-        border-radius: 10px 10px 10px 10px;
-    }
-    
-    .menu > li > a:hover {
-        background-color: rgba(0, 0, 0, 0.4);
-        transform: translateY(-2px);
-    }
-    
-    .menu > li > a img {
-        vertical-align: middle;
-        height: 24px;
+        border-radius: 0;
+        border-bottom: 1px solid #b34700;
+        background-color: transparent;
     }
     
     .dropdown-content {
-        display: none;
-        position: absolute;
-        background-color: #f9f9f9;
-        min-width: 160px;
-        box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-        z-index: 1;
+        position: static;
+        box-shadow: none;
+        background-color: rgba(0, 0, 0, 0.1);
     }
     
-    .dropdown-content a {
-        color: black;
-        padding: 12px 16px;
-        text-decoration: none;
-        display: block;
-    }
-    
-    .dropdown:hover .dropdown-content {
-        display: block;
-    }
-    
-    main {
-        padding: 0;
-    }
-    
-    section {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(800px, 1fr));
-        gap: 15px;
-        background-image: url('430154.jpg');
-        background-size: auto;
-        padding: 100px 100px 100px 100px;
-        border-radius: 0px;
-    }
-    
-    .quest-container {
-        font-style: arial;
-        font-weight: bold;
-        text-shadow: 1px 1px 15px #ffffff;
-                     -1px -1px 15px #ffffff;
-        background-color: rgba(255, 255, 255, 0.65);
-        padding: 30px;
-        border-radius: 5px;
-        box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
-        max-width: 1000px;
-        margin: 0 auto;
-    }
-    
-    .quest-container h2 {
-        font-weight: bold;
-        text-shadow: 1px 1px 15px #ffffff;
-                     -1px -1px 15px #ffffff;
-        color: #27ae60;
-        margin-top: 0;
-        border-bottom: 2px solid #d35400;
-        padding-bottom: 10px;
-    }
-    
-    .quest {
-        margin-bottom: 30px;
-        background-color: rgba(255, 255, 255, 0.1);
-        padding: 20px;
-        border-radius: 5px;
-        border-left: 4px solid #d35400;
-    }
-    
-    .quest a {
-        font-weight: bold;
-        text-shadow: 1px 1px 15px #ffffff;
-                     -1px -1px 15px #ffffff;
-        text-decoration: none;
-        color: #e00404;
-        font-weight: 850;
-        margin-top: 10px;
-    }
-    .quest-header {
-        font-weight: bold;
-        font-size: 1.2em;
-        color: #27ae60;
-        margin-bottom: 10px;
-    }
-    
-    .quest-details {
-        line-height: 1.6;
-    }
-    
-    .quest-reward {
-        font-style: italic;
-        text-shadow: 1px 1px 15px #ffffff;
-                     -1px -1px 15px #ffffff;
-        font-weight: 850;
-        color: #e00404;
-        margin-top: 10px;
-        padding-top: 10px;
-        border-top: 1px dashed #ccc;
-    }
-
-    /* Estilos para imágenes */
-    .quest img,
-    .quest-container img {
-        max-width: 100%;
-        height: auto;
-        border-radius: 3px;
-        margin: 10px 0;
-        display: block;
-    }
-
-    /* Imágenes de ancho completo por defecto */
-    .full-width-img {
-        width: 100%;
-        height: auto;
-    }
-
-    /* Imágenes de medio ancho (para escritorio) */
     .half-width-img {
-        width: 50%;
-        height: auto;
+        width: 100%;
     }
 
-    /* Contenedor de imágenes en flex */
-    .image-flex-container {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        justify-content: center;
+    .dark-mode-toggle {
+        width: 100%;
     }
 
-    .image-flex-container img {
-        flex: 1 1 auto;
-        min-width: 150px;
-    }
-
-    /* Contenedor principal del video */
-    .sp-embed-player {
-      width: 100%;
-      margin: 3rem 0;
-      position: relative;
-      aspect-ratio: 16/9;
-      min-height: 600px;
-      background: #000;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    /* Iframe del video (llena todo el contenedor) */
-    .sp-embed-player iframe {
-      width: 100%;
-      height: 100%;
-      position: absolute;
-      top: 0;
-      left: 0;
-      border: none !important;
-    }
-    
-
-
-
-
-
-
-    
-    /* Estilos para el botón de modo oscuro */
     .dark-mode-toggle > a {
-        display: block;
-        padding: 10px 10px;
-        color: white;
-        text-decoration: none;
-        background-color: rgba(0, 0, 0, 0.2);
-        border-radius: 10px;
-        transition: all 0.3s ease;
-        font-weight: bold;
-        cursor: pointer;
-        font-size: 15px;
+        border-radius: 0;
+        border-bottom: 1px solid #333;
+        background-color: transparent;
     }
-    
-    .dark-mode-toggle:hover > a {
-        background-color: rgba(0, 0, 0, 0.4);
-    }
-    
-    /* Estilos para el modo oscuro */
-    .dark-mode header {
-        background-color: #1a1a1a;
-    }
-    
-    .dark-mode .navbar {
-        background-color: #1a1a1a;
-        border-top: 2px solid #333;
-    }
-    
-    .dark-mode .menu > li > a {
-        background-color: rgba(255, 255, 255, 0.1);
-    }
-    
-    .dark-mode .menu > li > a:hover {
-        background-color: rgba(255, 255, 255, 0.2);
-    }
-    
-    .dark-mode .quest-container {
-        background-color: rgba(0, 0, 0, 0.7);
-        color: #eee;
-    }
-    
-    .dark-mode .quest-container h2 {
-        color: #2ecc71;
-    }
-    
-    .dark-mode .quest {
-        background-color: rgba(0, 0, 0, 0.3);
-    }
-    section {
-        background-attachment: fixed;
-    }
-    
-    .dark-mode section {
-        background-image: url('430154.jpg');
-        background-color: rgba(0, 0, 0, 0.3);
-        background-blend-mode: multiply;
-    }
-
-    .dark-mode .quest-container,
-    .dark-mode .quest-container h2,
-    .dark-mode .quest a,
-    .dark-mode .quest-reward,
-    .dark-mode .quest-details {
-        text-shadow: none !important;
-    }
-    
-
-
-
-    /* Sidebar de navegación */
-    .sidebar-nav {
-        position: fixed;
-        right: 20px;
-        top: 250px;
-        width: 220px;
-        background-color: rgba(255, 255, 255, 0.8);
-        border-radius: 10px;
-        box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
-        padding: 15px;
-        max-height: 70vh;
-        overflow-y: auto;
-        transition: all 0.3s ease;
-        z-index: 999;
-        backdrop-filter: blur(5px);
-    }
-    
-    .sidebar-nav h3 {
-        color: #d35400;
-        margin-top: 0;
-        border-bottom: 2px solid #d35400;
-        padding-bottom: 10px;
-        text-align: center;
-        font-size: 1.2em;
-        margin-bottom: 15px;
-    }
-    
-    .sidebar-nav ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-    
-    .sidebar-nav li {
-        margin-bottom: 8px;
-        position: relative;
-    }
-    
-    .sidebar-nav > ul > li > ul {
-        margin-left: 15px;
-        padding-left: 10px;
-        border-left: 2px solid rgba(211, 84, 0, 0.3);
-    }
-    
-    .sidebar-nav a {
-        color: #333;
-        text-decoration: none;
-        display: block;
-        padding: 5px 10px;
-        border-radius: 5px;
-        transition: all 0.3s ease;
-        font-size: 0.9em;
-    }
-    
-    .sidebar-nav a:hover {
-        background-color: rgba(211, 84, 0, 0.2);
-        transform: translateX(5px);
-    }
-    
-    .sidebar-nav a.active {
-        background-color: rgba(211, 84, 0, 0.4);
-        font-weight: bold;
-    }
-    
-    /* Estilos para el modo oscuro */
-    .dark-mode .sidebar-nav {
-        background-color: rgba(0, 0, 0, 0.7);
-        color: #eee;
-    }
-    
-    .dark-mode .sidebar-nav h3 {
-        color: #2ecc71;
-        border-bottom: 2px solid #2ecc71;
-    }
-    
-    .dark-mode .sidebar-nav a {
-        color: #eee;
-    }
-    
-    .dark-mode .sidebar-nav a:hover {
-        background-color: rgba(46, 204, 113, 0.2);
-    }
-    
-    .dark-mode .sidebar-nav a.active {
-        background-color: rgba(46, 204, 113, 0.4);
-    }
-    
-    .dark-mode .sidebar-nav > ul > li > ul {
-        border-left: 2px solid rgba(46, 204, 113, 0.3);
-    }
-    
-    /* Scrollbar personalizada para la sidebar */
-    .sidebar-nav::-webkit-scrollbar {
-        width: 6px;
-    }
-    
-    .sidebar-nav::-webkit-scrollbar-track {
-        background: rgba(0, 0, 0, 0.1);
-        border-radius: 3px;
-    }
-    
-    .sidebar-nav::-webkit-scrollbar-thumb {
-        background: #d35400;
-        border-radius: 3px;
-    }
-    
-    .dark-mode .sidebar-nav::-webkit-scrollbar-thumb {
-        background: #2ecc71;
-    }
-
-    /* ===== SOLUCIÓN DEFINITIVA PARA ENLACES ROJOS ===== */
-    /* Aplicar a todos los enlaces dentro de .quest-container */
-    .quest-container a,
-    .quest-container a:link,
-    .quest-container a:visited,
-    .quest-container a:hover,
-    .quest-container a:active,
-    .quest-container a:focus {
-        color: #e00404 !important;
-        text-decoration: none !important;
-        text-shadow: 1px 1px 15px #ffffff, -1px -1px 15px #ffffff !important;
-        font-weight: 850 !important;
-    }
-
-    /* Específico para modo oscuro */
-    .dark-mode .quest-container a,
-    .dark-mode .quest-container a:link,
-    .dark-mode .quest-container a:visited,
-    .dark-mode .quest-container a:hover,
-    .dark-mode .quest-container a:active,
-    .dark-mode .quest-container a:focus {
-        color: #e00404 !important;
-        text-shadow: none !important;
-    }
-
-    /* Reset completo para enlaces en párrafos */
-    .quest p a,
-    .quest p a:link,
-    .quest p a:visited,
-    .quest p a:hover,
-    .quest p a:active,
-    .quest p a:focus {
-        color: #e00404 !important;
-        text-decoration: none !important;
-        text-shadow: 1px 1px 15px #ffffff, -1px -1px 15px #ffffff !important;
-        font-weight: 850 !important;
-    }
-
-    /* Reset para modo oscuro en párrafos */
-    .dark-mode .quest p a,
-    .dark-mode .quest p a:link,
-    .dark-mode .quest p a:visited,
-    .dark-mode .quest p a:hover,
-    .dark-mode .quest p a:active,
-    .dark-mode .quest p a:focus {
-        color: #e00404 !important;
-        text-shadow: none !important;
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-        header {
-            padding: 15px;
-            font-size: 18px;
-        }
-        
-        .navbar {
-            padding: 0 5%;
-        }
-        
-        .hamburger {
-            display: block;
-        }
-        
-        .menu {
-            display: none;
-            flex-direction: column;
-            width: 100%;
-            gap: 0;
-        }
-        
-        .menu.show {
-            display: flex;
-        }
-        
-        .menu > li {
-            width: 100%;
-        }
-        
-        .menu > li > a {
-            border-radius: 0;
-            border-bottom: 1px solid #b34700;
-            background-color: transparent;
-        }
-        
-        .dropdown-content {
-            position: static;
-            box-shadow: none;
-            background-color: rgba(0, 0, 0, 0.1);
-        }
-        
-        section {
-            padding: 10px;
-            grid-template-columns: 1fr;
-        }
-        
-        .quest-container {
-            padding: 10px;
-        }
-        
-        .quest {
-            padding: 10px;
-        }
-        
-        /* Ajustes mejorados para imágenes y videos en móviles */
-        .quest img,
-        .quest-container img {
-            max-width: 100% !important;
-            height: auto !important;
-            max-height: 300px !important;
-            object-fit: contain;
-            display: block;
-            margin: 10px auto;
-        }
-
-        /* Ajustes para videos embebidos */
-        .sp-embed-player {
-            min-height: 200px !important;
-            max-height: 300px !important;
-            margin: 1rem 0;
-            aspect-ratio: 16/9;
-        }
-
-        .sp-embed-player iframe {
-            height: 100% !important;
-            width: 100% !important;
-        }
-
-        /* Forzar ancho completo en móviles */
-        .half-width-img,
-        .full-width-img,
-        .image-flex-container img {
-            width: 100% !important;
-            height: auto !important;
-            max-height: none !important;
-        }
-
-        /* Contenedores flex en columna */
-        .image-flex-container {
-            flex-direction: column;
-            align-items: center;
-        }
-
-        /* Ajuste específico para imágenes en quest */
-        .quest > div > img {
-            width: 100% !important;
-            height: auto !important;
-            max-height: 250px !important;
-        }
-
-    
-    
-    
-        .dark-mode-toggle {
-            width: 100%;
-        }
-    
-        .dark-mode-toggle > a {
-            border-radius: 0;
-            border-bottom: 1px solid #333;
-            background-color: transparent;
-        }
-
-        /* Responsive - Ocultar sidebar en móviles */
-        .sidebar-nav {
-            display: none;
-        }
-    }
-
-    /* Media queries adicionales para pantallas muy pequeñas */
-    @media (max-width: 480px) {
-        .quest img,
-        .quest-container img {
-            max-height: 250px !important;
-        }
-        
-        .sp-embed-player {
-            min-height: 180px !important;
-            max-height: 250px !important;
-        }
-        
-        .quest-container {
-            padding: 8px;
-        }
-        
-        .quest {
-            padding: 8px;
-        }
-    }
+}
 </style>
 </head>
 <body>
@@ -640,10 +506,11 @@
                 <li><a href="#section-intro">Rii, la isla celestial</a></li>
                 <li>
                     <ul>
-                        <li><a href="#subquest1"> Bases del combate</a></li>
-                        <li><a href="#subquest2"> Bases del ecosistema</a></li>
+                        <li><a href="#subquest0">Conociendo las almas y la reencarnación</a></li>
+                        <li><a href="#subquest1">Bases del combate</a></li>
+                        <li><a href="#subquest2">Bases del ecosistema</a></li>
                         <li><a href="#otomai">Busqueda en el pasado</a></li>
-                        <li><a href="#santuario"> Enfrentarse a un guardián de mazmorra </a></li>
+                        <li><a href="#santuario">Enfrentarse a un guardián de mazmorra </a></li>
                         <li><a href="#logro">Logro Encarnado guerrero</a></li>
                         <li><a href="#astrub">Llegar al Mundo de los Doce</a></li>
                     </ul>
@@ -652,326 +519,455 @@
         </div>
         <section>
             <div class="quest-container">
-                <center><h2 id="section-intro">Isla de Rii - Introducción a la aventura</h2></center>
+                <div class="quest" id="section-intro">
+                <h2 div class="quest-header"><center><strong>Isla de Rii - Introducción a la aventura</strong></center></h2>
                 
-                <center><p>Tras fallar en nuestra misión en la era de los Dofus y ser re/encarnados, empezaremos una nueva aventura pero en la era del Wakfu.</p>
-                <p>Luego de re/encarnarte generarás una gran onda de Wakfu, estarás a las puertas de la isla de Incarnam, te preguntaras «¿por qué a las afueras y no en la isla de Incarnam?», Hace un tiempo la isla de la dragona Prismaradona (Incarnam es una dragona llamado Prismaradona hija del Gran Dragón que junto a la Gran Diosa o Diosa Selatrop crearon el universo) fue contaminada con la Stasis y los primeros encarnados de esta era no lograron solventar el caos de la isla, (los jugadores que empezaron en la Alpha/beta o antes de la versión 1.81 serían esas las primeras almas de la era del Wakfu) aun cuando contaban con el apoyo del gran alquimista Otomai.</p>
-                <img src="01Rii\20.png" >
-                <p>Gran parte de las nubes son violetas porque la Stasis está consumiendo la isla (la Stasis junto al Wakfu son las energías que crearon el universo, Stasis la energía de la destrucción y Wakfu energía de la vida, generando así el ciclo de la vida), pero tranquilo por el momento aprenderemos a desplazarnos, lo más básico del combate peleando con un Wonejo (esté huira después de golpearlo, dejara en el piso parte de una llave), el ecosistema (te darán unos esquejes de árbol de wakfu para plantarlo, verlo crecer y talarlo) y la fabricación (donde crearás la pieza faltante de la llave para abrir el último portón de la isla).</p>
-                <p>Tras abrir el último portón de Incarnam, donde nos espera de nuevo el Wonejo al cual volveremos a golpear, esté huira y mientras nosotros observamos desde el precipicio si podemos ver el mundo de los 12, poco después volverá junto al  Dark Wonejo, serás empujado por el Wonejo de la isla de Incarnam, caerás a la isla Celestial de Rii.</p>
-                <img src="01Rii\21.png" >
+                <center><p>Tras fallar en nuestra misión en la era de los Dofus y ser re/encarnados, empezaremos una nueva aventura pero en la era del Wakfu. Luego de re/encarnarte generarás una gran onda de Wakfu, estarás a las puertas de la isla de Incarnam, te preguntaras «¿por qué a las afueras y no en la isla de Incarnam?», Hace un tiempo la isla de la dragona Prismaradona (Incarnam es una dragona llamado Prismaradona hija del Gran Dragón que junto a la Gran Diosa o Diosa Selatrop crearon el universo) fue contaminada con la Stasis y los primeros encarnados de esta era no lograron solventar el caos de la isla, (los jugadores que empezaron en la Alpha/beta o antes de la versión 1.81 serían esas las primeras almas de la era del Wakfu) aun cuando contaban con el apoyo del gran alquimista Otomai.</p>
+
+                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\20.png" style="width: 1000px; height: auto;">
+                    <p style="margin-top: 10px; font-weight: bold;"><strong><u>Puertas de Incarnam</u></strong></p>
+                </div>
+
+                <p>Gran parte de las nubes son violetas porque la Stasis está consumiendo la isla (la Stasis junto al Wakfu son las energías que crearon el universo, Stasis la energía de la destrucción y Wakfu energía de la vida, generando así el ciclo de la vida), pero tranquilo por el momento aprenderemos a desplazarnos, lo más básico del combate peleando con un Wonejo (esté huira después de golpearlo, dejara en el piso parte de una llave), el ecosistema (te darán unos esquejes de árbol de wakfu para plantarlo, verlo crecer y talarlo) y la fabricación (donde crearás la pieza faltante de la llave para abrir el último portón de la isla). Tras abrir el último portón de Incarnam, donde nos espera de nuevo el Wonejo al cual volveremos a golpear, esté huira y mientras nosotros observamos desde el precipicio si podemos ver el mundo de los 12, poco después volverá junto al  Dark Wonejo, serás empujado por el Wonejo de la isla de Incarnam, caerás a la isla Celestial de Rii.</p>
+
+                
+                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\21.png" style="width: 1000px; height: auto;">
+                    <p style="margin-top: 10px; font-weight: bold;"><strong><u>Grugaloragran y Otomai</u></strong></p>
+                </div>
+
                 <p>Otomai el alquimista y el dragón Grugaloragrán se encuentran en la isla de Rii, guiados por la poderosa onda de Wakfu de tu re/encarnación. Hacía tiempo que no sentían algo parecido. Ellos creen que es tu primera encarnación (si es tu primera vez jugando, estarán en lo correcto) en el plano material, aunque realmente es la segunda. Igualmente, te aconsejan adaptarte a tu nuevo cuerpo haciendo algunas interacciones en la isla.</p>
-                <img src="01Rii/1.png">
-                <p>La isla celestial llamada Rii propone numerosas enseñanzas.</p>
-                <p>No dudes en dar una vuelta por el lugar antes de ir a ver a Grugaloragrán</p>
-                <p>Estas misiones te enseñarán lo básico del combate, posicionamiento, funciones, entre otras cosas, pero tranquilo/a te iré acompañando paso a paso.</p>
-                <img src="01Rii/19.png"  >
+
+                
+                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\1.png" style="width: 450px; height: auto;">
+                </div>
+
+                <p>La isla celestial llamada Rii propone numerosas enseñanzas/misiones. Estas misiones te enseñarán lo básico del combate, posicionamiento, funciones, entre otras cosas, pero tranquilo/a te iré acompañando paso a paso.</p>
+
+                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\19.png" style="width: 450px; height: auto;">
+                </div>
+
                 <p>A la izquierda de la pantalla veremos un texto flotante, son las misiones que adquieres y «sigues» es decir misiones que seleccionamos para saber qué debemos hacer sin necesidad de abrir la interfaz de misiones (esta se abre con la Q después hablaremos de dicha interfaz), podemos tener un máximo de 4 «seguidas», además hay una pequeña brújula, al darle clic nos aparecerá una flecha al rededor del personaje que nos guiará en el mapa (solo funciona si estamos en la zona de la misión si estamos en otra isla no aparecerá el botón).</p>
-                <img src="01Rii\23.png"  >
+
+                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\23.png" style="width: 450px; height: auto;">
+                    <p style="margin-top: 10px; font-weight: bold;"><strong><u>Brujula</u></strong></p>
+                </div>
+
                 <p>Primero te comentaré la ubicación de todo y un par de cositas que necesitas saber. Con la tecla M abrirás el mapa completo, a la izquierda verás diferentes iconos, estos te permiten filtrar diferentes cosas en el mapa, por ejemplo la torre, para las mazmorras, además en la parte inferior derecha verás las coordenadas en X e Y, está función sirve para indicar debidamente a otro jugador algo en específico de una zona o isla, el comando Shift + M abrirá la interfaz de un mini mapa que podrás acomodar a tu gusto.</p>
-                        <img src="01Rii\10.png" >
-                        <p> Como puedes observar, en el mapa hay varias marcas. En la de color rojo estará Huly, al lado de ella estará un altar que te permite cambiar de clase, siempre y cuando no sobrepases el nivel 30. </p>
-                        <p> En la marca morada estará Otomai y el taller para la fabricación de la pócima. </p>
-                        <p> En la marca verde encontrarás a Airyna y además es donde podrás probar a los sacos de papas, criaturas diseñadas para que testes tus daños.</p>
-                        <p>
-                          <span> En las marcas rosas encontrarás a 2 monstruos: el </span>
-                          <a href="https://www.wakfu.com/es/mmorpg/enciclopedia/monstruos/5526-jalato-celestial"
-                             target="_blank"
-                             rel="noopener noreferrer">
-                            Jalato Celestial
-                          </a>
-                          <span>  y el  </span>
-                          <a href="https://www.wakfu.com/es/mmorpg/enciclopedia/monstruos/5527-dark-wonejo"
-                             target="_blank"
-                             rel="noopener noreferrer">
-                            Dark Wonejo
-                          </a>
-                          <span>.</span>
-                        </p>
-                        <p> En la marca amarilla encontrarás a Grugaloragrán, que será el final de todo. </p>
-                        <p> Con estas misiones que deberás aprender lo básico del combate, posicionamiento, funciones, entre otras cosas, pero tranquilo/a, te iré acompañando paso a paso </p>
-                        <p> Habla con Huly (la Aniripsa):</p>
-                        <img src="01Rii\2.png"  >
-                        <p>Huly nos contará cómo funcionan las reencarnaciones. </p>
-                        <p> Nos comenta que las almas no mueren, aun cuando dejan su cuerpo, simplemente son redirigidas por el flujo del Wakfu y son reencarnadas en Incarnam.</p>
-                        <p> Tras ese proceso perdemos nuestras memorias de nuestra vida anterior. Ya fuésemos reyes o panaderos, todos partimos desde el mismo punto otra vez en Incarnam.</p>
-                        <p>
-                          <span> Por otro lado, ella es un alma en pena, por lo que se convirtió en un gostofo (fantasma) que nunca ha logrado reencarnar (como dato, si se negara a morir o reencarnar se convertiría en un </span>
-                          <a href="https://dofus.fandom.com/es/wiki/Chafer" 
-                           target="_blank" 
-                           rel="noopener noreferrer">
-                           Chafer
-                        </a>
-                          <span>) por eso ha dedicado su vida a guiar a encarnarse a los nuevos aventureros.</span>
-                        </p>
-                        <p>También nos dice que no somos los únicos en caer en Rii, algunas almas bajan directo al mundo tras encarnarse en Incarnam, además de que cada alma es libre de escoger a qué clase/religión, es decir, de quién quiere ser discípulo/fiel.</p>
+
+                        <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\10.png" style="width: 1000px; height: auto;">
+                    <p style="margin-top: 10px; font-weight: bold;"><strong><u>Mapa de Rii</u></strong></p>
+                </div>
+
+                        <p>Como puedes observar, en el mapa hay varias marcas. En la de color rojo estará Huly, al lado de ella estará un altar que te permite cambiar de clase, siempre y cuando no sobrepases el nivel 30. En la marca morada estará Otomai y el taller para la fabricación de la pócima. En la marca verde encontrarás a Airyna y además es donde podrás probar a los sacos de papas, criaturas diseñadas para que testes tus daños. En las marcas rosas encontrarás a 2 monstruos: el <a href="https://www.wakfu.com/es/mmorpg/enciclopedia/monstruos/5526-jalato-celestial" target="_blank" rel="noopener noreferrer">Jalato Celestial</a> y el <a href="https://www.wakfu.com/es/mmorpg/enciclopedia/monstruos/5527-dark-wonejo" target="_blank" rel="noopener noreferrer">Dark Wonejo</a>(siempre y cuando cumplas las condiciones de aparición). En la marca cafe encontraras a Kheperalia. En la marca amarilla encontrarás a Grugaloragrán, que será el final de todo. Con estas misiones que deberás aprender lo básico del combate, posicionamiento, funciones, entre otras cosas, pero tranquilo/a, te iré acompañando paso a paso</p>
+
+                        </div>
                         
-                        <p> Habla con Airyna (la Sacrógrito):</p>
-                        <img src="01Rii\11.png"  >
-                        <p> Entra en el dojo y habla con ella. </p>
-                        <p>Nos dará la bienvenida a su dojo, preguntando si nos interesa aprender las bases del combate.</p>
-                        <p> Al aceptar nos darán una nueva misión. </p>
-                        
-                        <div class="quest" id="subquest1">
-                        <div class="quest-header"> 1.1 - Las bases del combate.</div>
-                            <div class="quest-details"></div>
-                            <img src="01Rii/22.png">
-                                <p> En el dojo celestial, Airyna te ofrece un repaso de las capacidades básicas de combate.</p>
-                                <p> ¡Completa todas las pruebas del principiante para obtener el diploma de su escuela! </p>
-                                <h5>NOTA: Los PA o Puntos de Acción, son algo que necesitas para poder atacar con prácticamente cualquier cosa. Los PM o Puntos de Movimiento, son lo que te permite desplazarte. 1 PM es una casilla. Los PW/BC/S o Puntos de Wakfu/Brisa Cuadramental/Stasis son un punto extra que, dependiendo de cada clase varía su regeneración y método de regeneración, a diferencia de los PA o PM que se regeneran cada inicio de turno.</h5>
-                            <img src="01Rii/24.png">
-                                <p> En la primera tarea aprenderemos sobre la orientación, a diferencia de otros juegos, acá en Wakfu el daño por los costados aumenta un 10% y por espalda un 25%, por lo que es importante antes de terminar el turno cambiar la orientación de nuestro personaje.</p>
-                                <img src="01Rii\25.png">
-                                <p> Podemos usar las flechas del teclado para indicar la dirección del personaje o las flechas bajo la vida. </p>
-                                <p> Nuestro objetivo en este combate, es caminar hasta la espalda y golpear al Saco de papas con cualquier cosa. </p>
-                                <img src="01Rii\26.png">
-                                <p> En la segunda tarea aprenderemos sobre las resistencias elementales y los daños elementales.</p>
-                            <img src="01Rii/27.png">
-                                <p> Haciendo clic derecho sobre el monstruo, nos abrirá una interfaz del enemigo que nos dirá sus estadísticas (la espada es el daño, el escudo la resistencia). (También funciona con nuestro personaje o el de un aliado). </p>
-                                <img src="01Rii\28.png">
-                                <p>Lo que debemos hacer es mirar a que tiene 0 de resistencia y pegarle con uno de los hechizos especiales que nos han dado, para hacer daño a la resistencia más baja, esto lo denominamos "debilidad elemental" o "debilidad" (en algunos combates o mazmorras nos darán hechizos especiales para cumplir ciertas condiciones, por favor léanlos antes de iniciar combates).</p>
-                                <p>Deberemos hacer 1 golpe por turno y ganaremos el combate al realizar 4 golpes con las debilidades correctas, además cada turno la "debilidad" posiblemente cambie, por lo que será necesario mirar la interfaz de estadísticas del Saco de papas antes de pegarle (en algunas mazmorras varios monstruos o el jefe tendrán está condición, además algunas clases tienen hechizos para bajar las resistencias de los enemigos).</p>
-                                <img src="01Rii\29.png">
-                                <p> En la tercera tarea aprenderemos las distancias. En Wakfu se considera un ataque melé/CaC cuando un objetivo está a 2 o menos casillas y un ataque a distancia cuando el objetivo.</p>
-                                <p>Como podemos ver en la imagen, las casillas en verde es la zona melé/CaC del Saco de papas y la zona en rojo es la zona distancia, para ganar deberemos hacer daño posicionándonos en las casillas verdes y usar el hechizo especial que nos dieron, cambiará cada golpe que demos, acá no será necesario pasar de turno.</p>
-                                <p> Esto es importante porque forma parte de las estadísticas de nuestro personaje y las podemos subir para mejorar nuestros daños o curas.</p>
-                            <img src="01Rii/32.png">
-                                <p> En la cuarta tarea aprenderemos sobre la línea de visión. </p>
-                            <img src="01Rii/33.png">
-                                <p> En la imagen podemos observar los datos del hechizo, para esto basta con poner el ratón sobre el hechizo y podremos leer los datos, entre ellos están el alcance, daños, efectos, entre otros. </p>
-                                <p>Además, veremos que hay un pequeño ojito, este nos indicará si podemos golpear o no a través de un obstáculo. Para saber si podemos, deberá haber una "X" sobre el ojo, también habrá otro con unas líneas sobre el mismo, esto nos indicará si el hechizo tiene alcance modificable (ya que con algunas partes de equipamiento o subiendo un punto en nuestras estadísticas podremos aumentar el alcance).</p>
-                                <p>Ahora, si el hechizo NO tiene la "X" en el ojo, le denominamos que tiene línea de visión. Si, por el contrario, tiene la "X", denominamos que NO tiene línea de visión.</p>
-                                <img src="01Rii\30.png">
-                                <p> Nuestro objetivo será pegar al Saco de papas sin que nos estorben los pedruscos. Cada golpe que hagamos cambiará la posición de estos, además deberemos golpear a 4 casillas de distancia, ya que es el alcance mínimo del hechizo especial que nos darán. </p>
-                                <img src="01Rii\31.png">
-                                <p> En la quinta tarea aprenderemos sobre la zona de los hechizos. Algunos hechizos hacen daño en más de una casilla, estos los llamamos hechizos en zona, mientras que los que hemos estado usando son hechizos mono objetivo.</p>
-                                <img src="01Rii\34.png">
-                                <p> Al igual que en los combates anteriores, nos darán hechizos especiales, en este caso serán 3. La idea es que golpeemos a todos los sacos de papas al mismo tiempo, para poder ganar debemos golpearlos 4 veces. </p>
-                                <p> Así mismo cada que los golpeemos cambiaran su posición, por ende deberemos variar el hechizo que usamos para hacer daño (si estás con daño melé y la zona afecta hasta la casilla 3, el monstruo en esa última casilla lo tomará como distancia y el daño se reduce y viceversa si la zona de efecto de tu hechizo golpea a un enemigo que este a melé de ti se reduce el daño si eres de distancia).</p>
-                                <img src="01Rii\35.png">
-                                <p> En la sexta tarea aprenderemos sobre los hechizos de desplazamiento. </p>
-                                <p> Existen 5 tipos de desplazamientos: Teleportación propia, teleportación aliado/enemigo, transposición (intercambio de posición con el objetivo), empuje y atracción. </p>
-                                <p>Nuestro objetivo es usar los 4 hechizos especiales, tendremos transposición, teleportación propia, atracción y empuje, con estos llevar al Saco de papas a la casilla verde, no tendremos PM y tendremos PA suficientes para usar 3 hechizos en 1 turno y deberemos hacerlo 4 veces.</p>
-                            <img src="01Rii/36.png">
-                                <p> En la última tarea aprenderemos sobre los efectos de combate.</p>
-                            <img src="01Rii/37.png">
-                                <p> Nuestro objetivo será generar daño según el efecto que tiene el saco de papas, tendrá 4 efectos aleatorios: Hacerte a más de 6 casillas de distancia y pasar de turno, hacerte en contacto con el Saco de papas y pasar de turno, hacerte sobre una casilla roja y usar el hechizo especial para golpear al Saco de papas y finalmente hacerte en una casilla verde y usar el hechizo especial para golpear al Saco de papas.</p>
-                                <img src="01Rii\38.png">
-                                <p> Además, podremos ver nuestros estados en la parte superior derecha de la pantalla, de esta forma no será necesario abrir nuestra interfaz normalmente. </p>
-                                <p> Al lado derecho también el orden de turno de los monstruos y personajes, tiempo de turno y una barra verde que se llena más rápido, cuando pasamos turno rápido, esto nos permite elegir una de las 6 opciones de bonus extra, si no se usan se mantienen, pero si se escoge una, otro jugador no podrá usarla, por lo que lo mejor es usarlo cada que aparece.</p>
-                                <p class="quest-reward"> Recompensa: Experiencia (varía según el nivel) - Emote Saludar. </p>
-                            </div>
-                               <p> Habla con Kheperalia (la Sadida):</p>
-                               <img src="01Rii\5.png" >
-                               <p> Ella estará caminando por toda la isla, por lo que deberemos buscarla. </p>
-                               <p> Una vez la encontremos, nos comentará que ayuda a Otomai regulando la fauna y flora de los ecosistemas y responde tranquilamente nuestras preguntas sobre estos. </p>
-                               <p> Nos contará que le gusta el equilibrio de las fuerzas que nos rodean (Wakfu energía de la vida y Stasis energía de la destrucción), por eso le da una gran importancia al equilibrio del ecosistema. </p>
-                               <p> Nuestras acciones afectan al mundo y debemos aprender a mantener el equilibrio. </p>
-                               <p> Nos ofreceremos a ayudarla y aprender sobre nuestras acciones en el mundo. </p>
-                                 
-                        <div class="quest" id="subquest2">
-                        <div class="quest-header"> 1.2 - Las bases del ecosistema </div>
-                            <div class="quest-details">
-                                <img src="01Rii/39.png">
-                                <p>Kheperalia te ha confiado unas misiones para controlar el ecosistema de la isla celestial.</p>
-                                <p> Cuando muere un monstruo, desaparece para siempre, al igual que los árboles talados o las plantas recolectadas. </p>
-                                <p> Depende de ti replantar en el ecosistema lo que consumes, ¡o podrías desajustarlo! </p>
-                                <img src="01Rii\41.png">
-                                <p> Con la tecla "W" o clicando en el Jalató bajo la imagen del Miembro De Clan (MDC), en la parte superior derecha de la pantalla abriremos una nueva interfaz. </p>
-                                <img src="01Rii/7.png">
-                                <p> Con esta interfaz podremos conocer el estado del territorio que maneja él/la MDC.</p>
-                                <img src="01Rii/49.png">
-                                <p>La sabiduría es una característica que nos aumenta el porcentual (%) de experiencia ganada, 1 punto equivale al 1% de experiencia extra y tiene un tope de 150% (aunque el juego diga 200%). </p>
-                                <p>
-                                <span> La prospección aumenta la probabilidad de obtener recursos de monstruos, equipables u otros objetos, esto lo explico mejor en la </span>   
-                                <a href="#!" 
-                                   onclick="return false;">guia de prospección</a>
-                                <span> tiene un límite de 200 puntos. </span>
-                                </p>
-                                <img src="01Rii\48.png">
-                                <p> Abajo del nivel de satisfacción podemos observar unos frascos con una línea a la izquierda que indica la cantidad de monstruos o recursos recolectables y bajo de estos, en algunos casos, una estrella con 2 límites de cantidad. </p>
-                                <p> Si la cantidad de recursos/monstruos está dentro de los límites indicados, aumentará el nivel de satisfacción y esto nos ayudará a subir más fácil los oficios o el personaje de nivel. </p>
-                                <p> También los logos nos dirán qué tipo de recurso. Los monstruos tendrán su propio logo que será una pequeña imagen de la cara de dicho monstruo, mientras que los recursos de oficios serán todos un solo logo por categoría. </p>
-                                <p> Todos los recursos de campesino se indican con el logo del trigo, los de leñador con el árbol y plantas con la flor. </p>
-                                <p>
-  <span> Ahora que hemos aprendido lo básico del ecosistema, podremos hacer las misiones. Empezaremos matando 3 monstruos de la familia Embrialmas ya sea el </span>
-  <a href="https://www.wakfu.com/es/mmorpg/enciclopedia/monstruos/5455-wonejo"
-     target="_blank"
-     rel="noopener noreferrer">
-    Wonejo
-  </a>
-  <span> o la </span>
-  <a href="https://www.wakfu.com/es/mmorpg/enciclopedia/monstruos/5456-mama-wonejo"
-     target="_blank"
-     rel="noopener noreferrer">
-    Mamá wonejo
-  </a>
-  <span>.</span>
-</p>
-                                <img src="01Rii\50.png">
-                                <p> Para esto debemos dar clic derecho en alguno de los monstruos y darle clic izquierdo a la imagen de la espada, de esta forma iniciamos un combate. </p>
-                                <p>También al poner el ratón sobre un monstruo, veremos la cantidad de monstruos en el grupo al que nos enfrentaremos, esta varía de 1 a 6 generalmente, pero acá es un máximo de 4. </p>
-                                <img src="01Rii\42.png">
-                                <p> Ahora deberemos conseguir 3 semillas de monstruo y plantarlas para mantener el equilibrio del ecosistema. </p>
-                                <p> Para esto debemos hacer el mismo proceso anterior, pero con la diferencia de escoger la pócima en lugar de la espada. </p>
-                                <p> Nos agacharemos para recoger la semilla. Esta animación tiene un tiempo de espera de la recolección y aplica en todos los oficios. En la ciudad de Astrub veremos este tema con más detalle. </p>
-                                <p> Por defecto se agregará a la interfaz de acceso rápido en la parte inferior derecha de la pantalla </p>
-                                <img src="01Rii\43.png">
-                                <p>También podemos verlas en el inventario al cual podemos acceder con la tecla "I" o accediendo desde la interfaz de accesos en la parte inferior izquierda de la pantalla, dando un clic izquierdo en la bolsa. </p>
-                                <img src="01Rii\44.png">
-                                <p> En la interfaz de inventario veremos varias cosas. </p>
-                                <img src="01Rii\45.png">
-                                <p>
-                                  <span>Primero veremos en la parte superior izquierda la cara de nuestro personaje y abajo de esta un círculo con un "+" esto es en caso de tener el </span>
-                                  <a href="#!" 
-                                     onclick="return false;">
-                                     paquete de beneficios
-                                  </a>
-                                  <span>, luego en la parte derecha veremos 5 imágenes: Un bolso que será nuestro inventario tal cual. Una llave que serán objetos clave de misiones y otras cosas que algunas se comparten entre los personajes del mismo servidor. -Una estrella que será donde se guardarán todos nuestros cosméticos y, al igual que en la anterior, se comparten entre los personajes del mismo servidor. Un martillo que sirve para romper recursos o equipables para tener más espacio. -Un diablo que esto es parte de una función del juego llamada </span>
-                                  <a href="#!" 
-                                     onclick="return false;">
-                                     pacto demoniaco
-                                  </a>
-                                  <span> (esta mecánica no se mirará ni se profundizará en ningún apartado de esta página). </span>
-                                </p>
-                                <p> Abajo de estos botones veremos una barra de búsqueda y un botón con unas flechas "↑↓". Esto sirve para ordenar el inventario completo de forma automática. </p>
-                                <p> Luego tendremos los "Bolsillos" o "Bolsos" que a la derecha tendremos el botón "↑↓" para order solo ese bolsillo y la cantidad de espacios disponibles que a diferencia de muchos juegos que nos limitan la cantidad de objetos por peso, en este caso se limita por cantidad diferente de objetos, si son los mismos objetos se acumulan entre ellos y se les llama "Stacks", por lo que el límite de espacios se basa en la cantidad de diferentes objetos. </p>
-                                <p> Finalmente tendremos 5 espacios, 3 para "Bolsos" y 2 para "Cajitas". Estas últimas varían su función de almacenamiento según el tipo de caja y la cantidad de kamas.</p>
-                                <p>Para usar las semillas tendremos que usar la tecla "1" (si las tenemos en la barra de acceso rápido) o en el inventario doble clic izquierdo para usar la semilla. </p>
-                                <div style="display: flex; gap: 10px;">
-                                    <img src="01Rii\51.png">
-                                    <img src="01Rii\52.png">
-                                </div>
-                                    <p>Generalmente tendremos casillas específicas para plantar, ya sean monstruos o recursos.</p>
-                                    <p>Si hay un exceso en la zona, el personaje simplemente negará con la cabeza.</p>
-                                    <img src="01Rii\53.png">
-                                    <p>Una vez plantadas las semillas, deberemos volver a buscar a Kheperalia.</p>
-                                    <p>Le diremos que nos hemos ocupado de los Wonejos, a lo que ella nos dirá que hemos comprendido la fauna y ahora toca la flora.</p>
-                                    <p>Una pequeña diferencia de la misión anterior, en esta nos dan 3 semillas de Flor celestial, otra diferencia es un pequeño tiempo de espera para poder recolectar algo que otro jugador plantó, es decir, si otra persona planta las flores, nadie podrá interactuar con ese recurso por un pequeño periodo de tiempo.</p>
-                                    <p>Acá les comentaré también un par de diferencias entre cultivos. Los árboles solo se puede sacar esqueje o recolectar la madera, mientras que los cultivos puedes recolectar el recurso y la semilla, pero con siempre con un orden, primero la semilla, luego el recurso. Lo veremos más en detalle en Astrub.</p>
-                                    <p>De resto, el funcionamiento es el mismo, tendremos que plantar 3, recolectar 3 semillas y 3 recursos.</p>
-                                    <img src="01Rii\54.png">
-                                    <p>Con la mano recolectas la semilla y con la tijera el recurso.</p>
-                                    <p>Hecho esto, volvemos a hablar con Kheperalia.</p>
-                                    <p>Nos felicitará por cuidar el ecosistema y nos enviará al taller de Otomai para fabricar algunas pócimas.</p>
-                                    <img src="01Rii\56.png">
-                                    <p>Si no tenemos los recursos, nos aparecerá una "X" en la receta.</p>
-                                    <img src="01Rii\55.png">
-                                    <p>Mientras que al tener los recursos nos saldrá un "✔" es que tenemos los recursos para poder fabricar la receta. Esto será muy útil para aquellos que quieran subir oficios o fabricar algo.</p>
-                                    <img src="01Rii\13.png">
-                                    <p>Una vez clicamos en la receta, podremos ver los recursos que pide y, al igual que antes, con "X" o "✔" sabremos si los tenemos o no dichos recursos.</p>
-                <p>Tenemos que hacer 3 pócimas, para esto solo es clicar en el espacio enumerado, cambiar la cantidad y luego en el martillo para que empiece a fabricar.</p>
-                                    <img src="01Rii\57.png">
-                                    <p>En caso de empezar a fabricar algo que no queríamos, tendremos unos 2 segundos para clicar en este icono que remplaza el martillo, para cancelar la fabricación.</p>
-                                    <p class="quest-reward"> Recompensa: Experiencia (varía según el nivel). </p>
-                            </div>
+                        <div class="quest" id="subquest0">
+                        <div class="quest-header"><center><h2>1.1 - Conociendo las almas y la reencarnación.</h2></center></div>
+
+                        <center>
+
+                        <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\2.png" style="width: 450px; height: auto;">
+                    <p style="margin-top: 10px; font-weight: bold;"><strong><u>Huly</u></strong></p>
+                </div>
+
+                        <p>Habla con Huly (la Aniripsa)  nos contará cómo funcionan las reencarnaciones. Nos comenta que las almas no mueren, aun cuando dejan su cuerpo, simplemente son redirigidas por el flujo del Wakfu y son reencarnadas en Incarnam. Tras ese proceso perdemos nuestras memorias de nuestra vida anterior. Ya fuésemos reyes o panaderos, todos partimos desde el mismo punto otra vez en Incarnam. Por otro lado, ella es un alma en pena, por lo que se convirtió en un gostofo (fantasma) que nunca ha logrado reencarnar (como dato, si se negara a morir o reencarnar se convertiría en un <a href="https://dofus.fandom.com/es/wiki/Chafer" target="_blank" rel="noopener noreferrer">Chafer</a>) por eso ha dedicado su vida a guiar a encarnarse a los nuevos aventureros. También nos dice que no somos los únicos en caer en Rii, algunas almas bajan directo al mundo tras encarnarse en Incarnam, además de que cada alma es libre de escoger a qué clase/religión, es decir, de quién quiere ser discípulo/fiel.</p>
+
                         </div>
 
-                                <p> Aprovecharemos que estamos al lado del gran Alquimista Otomai y hablaremos con él. </p>
-                                <img src="01Rii\58.png">
-                                <p> Otomai se presentará como cienciomago y alquimista, que no debemos confiarnos de su apariencia, pues tiene varios siglos vivo, dedicado al estudio de las diversas formas de vida. </p>
-                                <p> Si hablamos con los otros habitantes de la isla y que el mismo también está libre para hacerle preguntas para obtener algo de información, de la cual hablaremos en un momento. </p>
-                                <p> Por ahora, vamos a obtener una misión oculta. </p>
-                                <p> Para esto debemos mostrar un interés por el Mundo de los Doce y su historia. </p>
-                                <img src="01Rii/17.png">
-                                <p> Con eso dicho le diremos "Me gustaría que me contaras todo lo que sabes sobre el Mundo de los Doce". Con esto tendremos nuestra misión oculta. </p>
+                        
+                        <div class="quest" id="subquest1">
+                        <div class="quest-header"><center><h2>1.2 - Las bases del combate.</h2></center></div>
+                        
+                        <center>
+                        <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\11.png" style="width: 450px; height: auto;">
+                    <p style="margin-top: 10px; font-weight: bold;"><strong><u>Airyna</u></strong></p>
+                </div>
+
+                        
+                        <p>Ve al dojo celestial para hablar con Airyna (la Sacrógrito), Nada mas entrar en el dojo celestial nos saltara una animación que podemos saltar con el boton de la parte inferior izquierda. Nos dará la bienvenida a su dojo, preguntando si nos interesa aprender las bases del combate. Aceptaremos y nos darán una nueva misión.</p>
+
+                            <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\22.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>En el dojo celestial, Airyna te ofrece un repaso de las habilidades básicas de combate.¡Completa todas las pruebas del principiante para obtener el diploma de su escuela!</p>
+
+                                <h5>NOTA: Los PA o Puntos de Acción, son algo que necesitas para poder atacar con prácticamente cualquier cosa. Los PM o Puntos de Movimiento, son lo que te permite desplazarte. 1 PM es una casilla. Los PW/BC/S o Puntos de Wakfu/Brisa Cuadramental/Stasis son un punto extra que, dependiendo de cada clase varía su regeneración y método de regeneración, a diferencia de los PA o PM que se regeneran cada inicio de turno.</h5>
+
+                            <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\24.png" style="width: 1000px; height: auto;">
+                </div>
+
+                                <p>En la primera tarea aprenderemos sobre la orientación, a diferencia de otros juegos, acá en Wakfu el daño por los costados aumenta un 10% y por espalda un 25%, por lo que es importante antes de terminar el turno cambiar la orientación de nuestro personaje.</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\25.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>Podemos usar las flechas del teclado para indicar la dirección del personaje o las flechas bajo la vida.Nuestro objetivo en este combate, es caminar hasta la espalda y golpear al Saco de papas con cualquier cosa.</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\26.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>En la segunda tarea aprenderemos sobre las resistencias elementales y los daños elementales.</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\27.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>Haciendo clic derecho sobre el monstruo, nos abrirá una interfaz del enemigo que nos dirá sus estadísticas (la espada es el daño, el escudo la resistencia). (También funciona con nuestro personaje o el de un aliado).</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\28.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>Lo que debemos hacer es mirar a que tiene 0 de resistencia y pegarle con uno de los hechizos especiales que nos han dado, para hacer daño a la resistencia más baja, esto lo denominamos "debilidad elemental" o "debilidad" (en algunos combates o mazmorras nos darán hechizos especiales para cumplir ciertas condiciones, por favor léanlos antes de iniciar combates). Deberemos hacer 1 golpe por turno y ganaremos el combate al realizar 4 golpes con las debilidades correctas, además cada turno la "debilidad" posiblemente cambie, por lo que será necesario mirar la interfaz de estadísticas del Saco de papas antes de pegarle (en algunas mazmorras varios monstruos o el jefe tendrán está condición, además algunas clases tienen hechizos para bajar las resistencias de los enemigos).</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\29.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>En la tercera tarea aprenderemos las distancias. En Wakfu se considera un ataque melé/CaC cuando un objetivo está a 2 o menos casillas y un ataque a distancia cuando el objetivo. Como podemos ver en la imagen, las casillas en verde es la zona melé/CaC del Saco de papas y la zona en rojo es la zona distancia, para ganar deberemos hacer daño posicionándonos en las casillas verdes y usar el hechizo especial que nos dieron, cambiará cada golpe que demos, acá no será necesario pasar de turno. Esto es importante porque forma parte de las estadísticas de nuestro personaje y las podemos subir para mejorar nuestros daños o curas.</p>
+
+                            <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\32.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>En la cuarta tarea aprenderemos sobre la línea de visión.</p>
+
+                            <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\33.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>En la imagen podemos observar los datos del hechizo, para esto basta con poner el ratón sobre el hechizo y podremos leer los datos, entre ellos están el alcance, daños, efectos, entre otros. Además, veremos que hay un pequeño ojito, este nos indicará si podemos golpear o no a través de un obstáculo. Para saber si podemos, deberá haber una "X" sobre el ojo, también habrá otro con unas líneas sobre el mismo, esto nos indicará si el hechizo tiene alcance modificable (ya que con algunas partes de equipamiento o subiendo un punto en nuestras estadísticas podremos aumentar el alcance). Ahora, si el hechizo NO tiene la "X" en el ojo, le denominamos que tiene línea de visión. Si, por el contrario, tiene la "X", denominamos que NO tiene línea de visión.</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\30.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>Nuestro objetivo será pegar al Saco de papas sin que nos estorben los pedruscos. Cada golpe que hagamos cambiará la posición de estos, además deberemos golpear a 4 casillas de distancia, ya que es el alcance mínimo del hechizo especial que nos darán.</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\31.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>En la quinta tarea aprenderemos sobre la zona de los hechizos. Algunos hechizos hacen daño en más de una casilla, estos los llamamos hechizos en zona, mientras que los que hemos estado usando son hechizos mono objetivo.</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\34.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>Al igual que en los combates anteriores, nos darán hechizos especiales, en este caso serán 3. La idea es que golpeemos a todos los sacos de papas al mismo tiempo, para poder ganar debemos golpearlos 4 veces. Así mismo cada que los golpeemos cambiaran su posición, por ende deberemos variar el hechizo que usamos para hacer daño (si estás con daño melé y la zona afecta hasta la casilla 3, el monstruo en esa última casilla lo tomará como distancia y el daño se reduce y viceversa si la zona de efecto de tu hechizo golpea a un enemigo que este a melé de ti se reduce el daño si eres de distancia).</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\35.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>En la sexta tarea aprenderemos sobre los hechizos de desplazamiento. Existen 5 tipos de desplazamientos: Teleportación propia, teleportación aliado/enemigo, transposición (intercambio de posición con el objetivo), empuje y atracción. Nuestro objetivo es usar los 4 hechizos especiales, tendremos transposición, teleportación propia, atracción y empuje, con estos llevar al Saco de papas a la casilla verde, no tendremos PM y tendremos PA suficientes para usar 3 hechizos en 1 turno y deberemos hacerlo 4 veces.</p>
+
+                            <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\36.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p> En la última tarea aprenderemos sobre los efectos de combate.</p>
+
+                            <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\37.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>Nuestro objetivo será generar daño según el efecto que tiene el saco de papas, tendrá 4 efectos aleatorios: Hacerte a más de 6 casillas de distancia y pasar de turno, hacerte en contacto con el Saco de papas y pasar de turno, hacerte sobre una casilla roja y usar el hechizo especial para golpear al Saco de papas y finalmente hacerte en una casilla verde y usar el hechizo especial para golpear al Saco de papas.</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\38.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>Además, podremos ver nuestros estados en la parte superior derecha de la pantalla, de esta forma no será necesario abrir nuestra interfaz normalmente. Al lado derecho también el orden de turno de los monstruos y personajes, tiempo de turno y una barra verde que se llena más rápido, cuando pasamos turno rápido, esto nos permite elegir una de las 6 opciones de bonus extra, si no se usan se mantienen, pero si se escoge una, otro jugador no podrá usarla, por lo que lo mejor es usarlo cada que aparece.</p>
+
+                                <p class="quest-reward"> Recompensa: Experiencia (varía según el nivel) - Emote Saludar. </p>
+                            </div>
+
+
+                                 
+                        <div class="quest" id="subquest2">
+                        <div class="quest-header"><h2><center>1.3 - Las bases del ecosistema</h2></center></div>
+
+                               
+                               <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\5.png" style="width: 450px; height: auto;">
+                    <p style="margin-top: 10px; font-weight: bold;"><strong><u>Kheperalia</u></strong></p>
+                </div>
+
+                               <center><p>Habla con Kheperalia (la Sadida) Nos comentará que ayuda a Otomai regulando la fauna y flora de los ecosistemas y responde tranquilamente nuestras preguntas sobre estos. Nos contará que le gusta el equilibrio de las fuerzas que nos rodean (Wakfu energía de la vida y Stasis energía de la destrucción), por eso le da una gran importancia al equilibrio del ecosistema. Nuestras acciones afectan al mundo y debemos aprender a mantener el equilibrio. Nos ofreceremos a ayudarla y aprender sobre nuestras acciones en el mundo. </p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\39.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>Kheperalia te ha confiado unas misiones para controlar el ecosistema de la isla celestial. Cuando muere un monstruo, desaparece para siempre, al igual que los árboles talados o las plantas recolectadas. Depende de ti replantar en el ecosistema lo que consumes, ¡o podrías desajustarlo!</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\41.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>Con la tecla "W" o clicando en el Jalató bajo la imagen del Miembro De Clan (MDC), en la parte superior derecha de la pantalla abriremos una nueva interfaz.</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\7.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>Con esta interfaz podremos conocer el estado del territorio que maneja él/la MDC.</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\49.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>La sabiduría es una característica que nos aumenta el porcentual (%) de experiencia ganada, 1 punto equivale al 1% de experiencia extra y tiene un tope de 150% (aunque el juego diga 200%). La prospección aumenta la probabilidad de obtener recursos de monstruos, equipables u otros objetos, esto lo explico mejor en la guia de prospección tiene un límite de 200 puntos.</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\48.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>Abajo del nivel de satisfacción podemos observar unos frascos con una línea a la izquierda que indica la cantidad de monstruos o recursos recolectables y bajo de estos, en algunos casos, una estrella con 2 límites de cantidad. Si la cantidad de recursos/monstruos está dentro de los límites indicados, aumentará el nivel de satisfacción y esto nos ayudará a subir más fácil los oficios o el personaje de nivel. También los logos nos dirán qué tipo de recurso. Los monstruos tendrán su propio logo que será una pequeña imagen de la cara de dicho monstruo, mientras que los recursos de oficios serán todos un solo logo por categoría. Todos los recursos de campesino se indican con el logo del trigo, los de leñador con el árbol y plantas con la flor. Ahora que hemos aprendido lo básico del ecosistema, podremos hacer las misiones. Empezaremos matando 3 monstruos de la familia Embrialmas ya sea el <a href="https://www.wakfu.com/es/mmorpg/enciclopedia/monstruos/5455-wonejo" target="_blank" rel="noopener noreferrer">Wonejo</a> o la <a href="https://www.wakfu.com/es/mmorpg/enciclopedia/monstruos/5456-mama-wonejo" target="_blank" rel="noopener noreferrer">Mamá wonejo</a>.</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\50.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>Para esto debemos dar clic derecho en alguno de los monstruos y darle clic izquierdo a la imagen de la espada, de esta forma iniciamos un combate. También al poner el ratón sobre un monstruo, veremos la cantidad de monstruos en el grupo al que nos enfrentaremos, esta varía de 1 a 6 generalmente, pero acá es un máximo de 4.</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\42.png" style="width: 450px; height: auto;">
+                </div>
+                                <p>Ahora deberemos conseguir 3 semillas de monstruo y plantarlas para mantener el equilibrio del ecosistema. Para esto debemos hacer el mismo proceso anterior, pero con la diferencia de escoger la pócima en lugar de la espada. Nos agacharemos para recoger la semilla. Esta animación tiene un tiempo de espera de la recolección y aplica en todos los oficios. En la ciudad de Astrub veremos este tema con más detalle. Por defecto se agregará a la interfaz de acceso rápido en la parte inferior derecha de la pantalla</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\43.png" style="width: 450px; height: auto;">
+                </div>
+
+                                <p>También podemos verlas en el inventario al cual podemos acceder con la tecla "I" o accediendo desde la interfaz de accesos en la parte inferior izquierda de la pantalla, dando un clic izquierdo en la bolsa.</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\44.png" style="width: 100px; height: auto;">
+                </div>
+
+                                <p>En la interfaz de inventario veremos varias cosas.</p>
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\45.png" style="width: 450px; height: auto;">
+                </div>
+                                <p>Primero veremos en la parte superior izquierda la cara de nuestro personaje y abajo de esta un círculo con un "+" esto es en caso de tener el paquete de beneficios, luego en la parte derecha veremos 5 imágenes: Un bolso que será nuestro inventario tal cual. Una llave que serán objetos clave de misiones y otras cosas que algunas se comparten entre los personajes del mismo servidor. -Una estrella que será donde se guardarán todos nuestros cosméticos y, al igual que en la anterior, se comparten entre los personajes del mismo servidor. Un martillo que sirve para romper recursos o equipables para tener más espacio. -Un diablo que esto es parte de una función del juego llamada pacto demoniaco (esta mecánica no se mirará ni se profundizará en ningún apartado de esta página). Abajo de estos botones veremos una barra de búsqueda y un botón con unas flechas "↑↓". Esto sirve para ordenar el inventario completo de forma automática. Luego tendremos los "Bolsillos" o "Bolsos" que a la derecha tendremos el botón "↑↓" para order solo ese bolsillo y la cantidad de espacios disponibles que a diferencia de muchos juegos que nos limitan la cantidad de objetos por peso, en este caso se limita por cantidad diferente de objetos, si son los mismos objetos se acumulan entre ellos y se les llama "Stacks", por lo que el límite de espacios se basa en la cantidad de diferentes objetos. Finalmente tendremos 5 espacios, 3 para "Bolsos" y 2 para "Cajitas". Estas últimas varían su función de almacenamiento según el tipo de caja y la cantidad de kamas. Para usar las semillas tendremos que usar la tecla "1" (si las tenemos en la barra de acceso rápido) o en el inventario doble clic izquierdo para usar la semilla.</p>
+
+                                <div style="display: flex; justify-content: center; align-items: flex-end; gap: 0px; text-align: center;">
+                   <div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\51.png" style="width: 450px; height: auto;">
+                   </div>
+
+                   <div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\52.png" style="width: 365px; height: auto;">
+                   </div>
+                </div>
+
+                                    <p>Generalmente tendremos casillas específicas para plantar, ya sean monstruos o recursos. Si hay un exceso en la zona, el personaje simplemente negará con la cabeza.</p>
+                                    <div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\53.png" style="width: 450px; height: auto;">
+                   </div>
+
+                                    <p>Una vez plantadas las semillas, deberemos volver a buscar a Kheperalia. Le diremos que nos hemos ocupado de los Wonejos, a lo que ella nos dirá que hemos comprendido la fauna y ahora toca la flora. Una pequeña diferencia de la misión anterior, en esta nos dan 3 semillas de Flor celestial, otra diferencia es un pequeño tiempo de espera para poder recolectar algo que otro jugador plantó, es decir, si otra persona planta las flores, nadie podrá interactuar con ese recurso por un pequeño periodo de tiempo. Acá les comentaré también un par de diferencias entre cultivos. Los árboles solo se puede sacar esqueje o recolectar la madera, mientras que los cultivos puedes recolectar el recurso y la semilla, pero con siempre con un orden, primero la semilla, luego el recurso. Lo veremos más en detalle en Astrub. De resto, el funcionamiento es el mismo, tendremos que plantar 3, recolectar 3 semillas y 3 recursos.</p>
+
+                                    <div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\54.png" style="width: 450px; height: auto;">
+                   </div>
+
+                                    <p>Con la mano recolectas la semilla y con la tijera el recurso. Hecho esto, volvemos a hablar con Kheperalia. Nos felicitará por cuidar el ecosistema y nos enviará al taller de Otomai para fabricar algunas pócimas.</p>
+
+                                    <div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\56.png" style="width: 450px; height: auto;">
+                   </div>
+
+                                    <p>Si no tenemos los recursos, nos aparecerá una "X" en la receta.</p>
+
+                                    <div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\55.png" style="width: 450px; height: auto;">
+                   </div>
+
+                                    <p>Mientras que al tener los recursos nos saldrá un "✔" es que tenemos los recursos para poder fabricar la receta. Esto será muy útil para aquellos que quieran subir oficios o fabricar algo.</p>
+
+                                    <div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\13.png" style="width: 450px; height: auto;">
+                   </div>
+
+                                    <p>Una vez clicamos en la receta, podremos ver los recursos que pide y, al igual que antes, con "X" o "✔" sabremos si los tenemos o no dichos recursos. Tenemos que hacer 3 pócimas, para esto solo es clicar en el espacio enumerado, cambiar la cantidad y luego en el martillo para que empiece a fabricar.</p>
+
+                                    <div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\57.png" style="width: 450px; height: auto;">
+                   </div>
+
+                                    <p>En caso de empezar a fabricar algo que no queríamos, tendremos unos 2 segundos para clicar en este icono que remplaza el martillo, para cancelar la fabricación.</p>
+                                    <p class="quest-reward"> Recompensa: Experiencia (varía según el nivel).</p>
+                            </div>
+
+
+
+                        
                                 <div class="quest" id="otomai">
-                                <div class="quest-header">1.3 - Búsqueda en el pasado</div>
-                                <img src="01Rii/60.png">
-                                <p> Rii es un lugar extraño y lleno de misterios.</p>
-                                <p> A pesar de ello, el Mundo de los Doce, tu próximo destino, sigue siendo un misterio para ti. Efectivamente, no conservas muchos recuerdos de cómo era antes de tu muerte. </p>
-                                <p> Si lo deseas, sigue las indicaciones de Otomai: explora la zona y encuentra el santuario. </p>
-                                <p> Allí podrás obtener más información sobre tu futuro mundo de acogida. </p>
-                                <img src="01Rii/61.png">
-                                <p> Nos contará que viene del Mundo de los Doce, un mundo poblado por miles de habitantes, varios ecosistemas y maravillosos paisajes repartidos en islas. </p>
-                                <p> Si queremos saber la historia de que dio origen a todo, miremos los frescos en el Santuario, nuestra próxima parada. </p>
-                                <p> Acá puede que te sorprenda el hecho de que habla de islas y no del continente que alguna vez fue, si vienes de dofus, pero las respuestas las tendremos con los frescos. </p>
-                                <p> Sin más preámbulo, nos dirigiremos al santuario. </p>
-                                <img src="01Rii/62.png">
-                                <p> Una vez dentro iremos a la parte más profunda e interactuaremos con los frescos (los muros que flotan). </p>
-                                <img src="01Rii/65.png">
-                                <p> Son 3 y los debemos leer de izquierda a derecha. </p>
-                                <img src="01Rii/66.png">
-                                <img src="01Rii/67.png">
-                                <img src="01Rii/68.png">
-                                <img src="01Rii/69.png">
-                                <img src="01Rii/70.png">
-                                <img src="01Rii/71.png">
-                                <p>Estos frescos nos contaran la historía desde el cataclismo creado</p>
-                                <p> Que es el punto y aparte entre la era Dofus y la era Wakfu, llamado "El caos de Ogrest". </p>
-                                <p> Algunos dirán, ¿quién es Ogrest? Bueno, es un ogro creado por accidente por Otomai. Este se enamoró de Dhatura una muñeca divina creada por el dios Sadida para enamorar a los dragones y así generar Dofus para mantener el mundo a salvo con la armonía que generan (sabrán más de esto en la sección de cronología o leyendo "Los fragmentos encontrados" y los mangas de "Ogrest" en el apartado de Lore). </p>
-                                <p> Según los frescos, el mundo fue sacudido por un ogro, que tenía la idea de encontrar los Dofus. Como sabemos, cuando a un ogro se le mete una idea en la cabeza, es irreversible. </p>
-                                <p> Ogrest sembró el temor en los hombres en su búsqueda por los Dofus. Y así creó su leyenda al ¡reunir los seis Dofus! Nadie imaginó que realizó tal proeza por el amor de Dhatura una de las muñecas de Sadida. </p>
-                                <p> Nadie sabe qué pasó realmente, algunos cuentan que cayó en el abismo y esto partió el corazón de Ogrest... Su tristeza y rabia, ampliados por el poder inconmensurable de los Dofus sumergieron al Mundo de los Doce bajo un diluvio aterrador. </p>
-                                <p> El nivel del agua subió inundando el mundo. Actualmente, han emergido islas, formando archipiélagos poblados por los fieles. </p>
-                                <p> Los dioses impotentes ante el diluvio y la destrucción del mundo. Se inclinaron sobre lo que quedaba y cada uno dio un nuevo don para la supervivencia de sus fieles. </p>
-                                <p> Anutrof creó los merkasacos, sacos mágicos cuyas dimensiones pueden llegar a ser infinitas. Osamodas ayudado por sus dragones, volvió a poblar el mundo con sus criaturas, pero con la condición de que sean los aventureros quienes los cuiden, si el mundo ha de prosperar, no será en detrimento de sus criaturas. </p>
-                                <p> Sadida volvió a dar vida a los árboles, flores y semillas, pero también recordó los árboles de antaño talados por ávidos leñadores, quienes no daban cuartel y el equilibrio quebrado, donde su poder no daba abasto para repoblar la flora por lo que dio una nueva oportunidad a los aventureros y pondría la misma condición que Osamodas. </p>
-                                <p> Siguiendo el ejemplo de estos 3, los demás dioses dieron diferentes dones al mundo: la diosa Feca extendió su escudo sobre la ciudad de Bonta, la diosa Pandawa protegió las tabernas y el dios Yopuka, las forjas... </p>
-                                <p> Algunos discípulos fueron elegidos por los dioses. Serían sus mensajeros, los que indicarían si el equilibrio de la naturaleza se mantenía o se rompía. En cada una de las islas del mundo, estos discípulos se agruparon en clanes. Los llaman: ¡los Miembros de Clan! </p>
+                                <div class="quest-header"><h2><center>1.4 - Búsqueda en el pasado</h2></center></div>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\58.png" style="width: 450px; height: auto;">
+                    <p style="margin-top: 10px; font-weight: bold;"><strong><u>Otomai</u></strong></p>
+                </div>
+
+                                <center><p>Aprovecharemos que estamos al lado del gran Alquimista Otomai y hablaremos con él. Otomai se presentará como cienciomago y alquimista, que no debemos confiarnos de su apariencia, pues tiene varios siglos vivo, dedicado al estudio de las diversas formas de vida. Si hablamos con los otros habitantes de la isla y que el mismo también está libre para hacerle preguntas para obtener algo de información, de la cual hablaremos en un momento. Por ahora, vamos a obtener una misión oculta. Para esto debemos mostrar un interés por el Mundo de los Doce y su historia.</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\17.png" style="width: 800px; height: auto;">
+                </div>
+
+                                <p>Con eso dicho le diremos "Me gustaría que me contaras todo lo que sabes sobre el Mundo de los Doce". Con esto tendremos nuestra misión oculta.</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\60.png" style="width: 800px; height: auto;">
+                </div>
+
+                                <p> Rii es un lugar extraño y lleno de misterios. A pesar de ello, el Mundo de los Doce, tu próximo destino, sigue siendo un misterio para ti. Efectivamente, no conservas muchos recuerdos de cómo era antes de tu muerte. Si lo deseas, sigue las indicaciones de Otomai: explora la zona y encuentra el santuario.  Allí podrás obtener más información sobre tu futuro mundo de acogida.</p>
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\61.png" style="width: 800px; height: auto;">
+                </div>
+
+                                <p> Nos contará que viene del Mundo de los Doce, un mundo poblado por miles de habitantes, varios ecosistemas y maravillosos paisajes repartidos en islas. Si queremos saber la historia de que dio origen a todo, miremos los frescos en el Santuario, nuestra próxima parada. Acá puede que te sorprenda el hecho de que habla de islas y no del continente que alguna vez fue, si vienes de dofus, pero las respuestas las tendremos con los frescos. Sin más preámbulo, nos dirigiremos al santuario.</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\62.png" style="width: 1000px; height: auto;">
+                </div>
+
+                                <p>Una vez dentro iremos a la parte más profunda e interactuaremos con los frescos (los muros que flotan).</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="01Rii\65.png" style="width: 400px; height: auto;">
+                </div>
+
+                                <p>Son 3 y los debemos leer de izquierda a derecha.</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\66.png" style="width: 1000px; height: auto;">
+                   </div>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\67.png" style="width: 1000px; height: auto;">
+                   </div>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\68.png" style="width: 1000px; height: auto;">
+                   </div>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\69.png" style="width: 1000px; height: auto;">
+                   </div>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\70.png" style="width: 1000px; height: auto;">
+                   </div>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\71.png" style="width: 1000px; height: auto;">
+                   </div>
+
+                                <p>Estos frescos nos contaran la historía desde el cataclismo creado Que es el punto y aparte entre la era Dofus y la era Wakfu, llamado "El caos de Ogrest". Algunos dirán, ¿quién es Ogrest? Bueno, es un ogro creado por accidente por Otomai. Este se enamoró de Dhatura una muñeca divina creada por el dios Sadida para enamorar a los dragones y así generar Dofus para mantener el mundo a salvo con la armonía que generan (sabrán más de esto en la sección de cronología o leyendo "Los fragmentos encontrados" y los mangas de "Ogrest" en el apartado de Lore).</p>
+                                <p>Según los frescos, el mundo fue sacudido por un ogro, que tenía la idea de encontrar los Dofus. Como sabemos, cuando a un ogro se le mete una idea en la cabeza, es irreversible. Ogrest sembró el temor en los hombres en su búsqueda por los Dofus. Y así creó su leyenda al ¡reunir los seis Dofus! Nadie imaginó que realizó tal proeza por el amor de Dhatura una de las muñecas de Sadida. Nadie sabe qué pasó realmente, algunos cuentan que cayó en el abismo y esto partió el corazón de Ogrest... Su tristeza y rabia, ampliados por el poder inconmensurable de los Dofus sumergieron al Mundo de los Doce bajo un diluvio aterrador. El nivel del agua subió inundando el mundo. Actualmente, han emergido islas, formando archipiélagos poblados por los fieles. Los dioses impotentes ante el diluvio y la destrucción del mundo.</p>
+                                <p>Se inclinaron sobre lo que quedaba y cada uno dio un nuevo don para la supervivencia de sus fieles. Anutrof creó los merkasacos, sacos mágicos cuyas dimensiones pueden llegar a ser infinitas. Osamodas ayudado por sus dragones, volvió a poblar el mundo con sus criaturas, pero con la condición de que sean los aventureros quienes los cuiden, si el mundo ha de prosperar, no será en detrimento de sus criaturas. Sadida volvió a dar vida a los árboles, flores y semillas, pero también recordó los árboles de antaño talados por ávidos leñadores, quienes no daban cuartel y el equilibrio quebrado, donde su poder no daba abasto para repoblar la flora por lo que dio una nueva oportunidad a los aventureros y pondría la misma condición que Osamodas. Siguiendo el ejemplo de estos 3, los demás dioses dieron diferentes dones al mundo: la diosa Feca extendió su escudo sobre la ciudad de Bonta, la diosa Pandawa protegió las tabernas y el dios Yopuka, las forjas... Algunos discípulos fueron elegidos por los dioses. Serían sus mensajeros, los que indicarían si el equilibrio de la naturaleza se mantenía o se rompía. En cada una de las islas del mundo, estos discípulos se agruparon en clanes. Los llaman: ¡los Miembros de Clan!</p>
+                                
+                                <p>Ahora solo nos queda hablar y enfrentarnos a Grugaloragrán.</p>
 
                                 <p class="quest-reward">Recompensa: Experiencia (varía según el nivel) - Título: Cronista de Incarnam.</p>
                             </div>
                                 
-                                <p> Ahora solo nos queda hablar y enfrentarnos a Grugaloragrán. </p>
-                                
                                 <div class="quest" id="santuario">
-                                <div class="quest-header">1.4 - Enfrentarse a un guardián de mazmorra. </div>
-                                <img src="01Rii/63.png">
-                                <p> Tras haber explorado la isla, es hora de ir a enfrentarte a Grugaloragrán. </p>
-                                <img src="01Rii/64.png">
-                                <p> Nos mirará por encima del hombro, nosotros le diremos que hemos recuperado nuestros poderes y estamos listos para enfrentarnos a las criaturas más poderosas del Krosmoz </p>
-                                <p> Grugaloragrán nos dirá que no estamos preparados, que no somos aventureros tan experimentados. Contestaremos que está celoso de nuestro potencial. Y empezará un combate.
-                                <p> El combate se hace solo, no pierdan tiempo, solo pasen turno, porque es imposible ganar. </p>
+                                <div class="quest-header"><center><h2>1.5 - Enfrentarse a un guardián de mazmorra.</h2></center></div>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\63.png" style="width: 450px; height: auto;">
+                   </div>
+
+                                <p>Tras haber explorado la isla, es hora de ir a enfrentarte a Grugaloragrán.</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\64.png" style="width: 450px; height: auto;">
+                    <p style="margin-top: 10px; font-weight: bold;"><strong><u>Grugaloragran</u></strong></p>
+                   </div>
+
+                                <p>Nos mirará por encima del hombro, nosotros le diremos que hemos recuperado nuestros poderes y estamos listos para enfrentarnos a las criaturas más poderosas del Krosmoz. Grugaloragrán nos dirá que no estamos preparados, que no somos aventureros tan experimentados. Contestaremos que está celoso de nuestro potencial. Y empezará un combate.</p>
+
+                                <p>El combate se hace solo, no pierdan tiempo, solo pasen turno, porque es imposible ganar.</p>
                                 
                                 <p class="quest-reward">Recompensa: Experiencia (varía según tu nivel) - Emote Estar asustado - Emote acostarse - Bolsa celestial.</p>
-                            </div>
-                        <p> Una vez terminemos el combate, nos darán la última misión que es ir directamente a Astrub, pero antes debemos hacer un logro que nos dará otro emote importante para misiones a futuro. </p>
 
-                        <div class="quest" id="logro">
-                                <div class="quest-header">Logro - Encarnado guerrero </div>
-                        
-                        <img src="01Rii/12.png">
-                        <p> ¡Te has enfrentado a todos los peligros de la isla celestial! </p>
-                        <p> Con este logro les explicaré una función del juego que poco se habla. La invocación de Archismonstruos, estos seres fueron creador por la diosa Aniripsa y la diosa Feca, que sintieron pena por el abuso de aventureros experimentados sobre diferentes grupos de familias de monstruos. </p>
-                        <p> Los archimonstruos aparecen para proteger a su familia de monstruos, pero no siempre son invocados, la mayoría por debajo del nivel 200 suelen aparecer cada cierto tiempo. </p>
-                        <p> En este caso debemos invocar al Dark Wonejo y al Jalato Celestial, para eso debemos cumplir con ciertas condiciones. La primera es esperar 10 minutos tras la muerte de uno de cada uno para poder volver a invocarlos. La siguiente es la cantidad de flores celestiales, si hay un menos de 60 flores aparecerá el Dark Wonejo. La última es que haya más de 130 flores para que aparezca el Jalato Celestial. </p>
-                        <p> Estas son las condiciones y formas de invocar al Dark Wonejo. </p>
-                        <img src="01Rii/3.png">
-                        <p> Y para el Jalato Celestial. </p>
-                        <img src="01Rii/4.png">
-                        <p> Son combates muy simples, por lo que no tendrán problemas en emplear todo lo aprendido sobre el ecosistema y el combate. </p>
-                        <p class="quest-reward">Recompensa: Título: Encarnado guerrero - Emote Reír.</p>
-                        
+                                <p>Una vez terminemos el combate, nos darán la última misión que es ir directamente a Astrub, pero antes debemos hacer un logro que nos dará otro emote importante para misiones a futuro.</p>
                             </div>
-                        <div>
-                        <img src="01Rii/72.png"> 
-                        <p> Ahora si, nos dirigiremos al zaap para terminar la primera parte del tutorial. </p>
-                        </div>
-                        <div class="quest" id="astrub">
-                                <div class="quest-header">1.5 - Llegar al Mundo de los Doce </div>
-                        <img src="01Rii/73.png">
-                        <p> ¡Ya pareces preparado para ir a Astrub! </p>
-                        <p> Al llegar al zaap el Dark Wonejo tomará venganza y te empujará. </p>
-                        <p class="quest-reward">Recompensa: </p>
-                    </div>
-                    
-                   
-                    <div>
-                    <p> Espero que hayan disfrutado esta lectura y aprendizaje, el resto del contenido sigue en desarrollo. Y se irá publicando a medida que me dé la gana como siempre. </p>
-        <center><img src="1raw.png" width="50%"></center>
-                    <p> Atentamente: Drarios </p>
-                    
+
+                                <div class="quest" id="logro">
+                                        <div class="quest-header"><h2><center>Logro - Encarnado guerrero</h2></center></div>
+                        
+                                
+                                <center><p>¡Te has enfrentado a todos los peligros de la isla celestial!</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\12.png" style="width: 450px; height: auto;">
+                   </div>
+
+                                <p>Con este logro les explicaré una función del juego que poco se habla. La invocación de Archismonstruos, estos seres fueron creador por la diosa Aniripsa y la diosa Feca, que sintieron pena por el abuso de aventureros experimentados sobre diferentes grupos de familias de monstruos. Los archimonstruos aparecen para proteger a su familia de monstruos, pero no siempre son invocados, la mayoría por debajo del nivel 200 suelen aparecer cada cierto tiempo. En este caso debemos invocar al Dark Wonejo y al Jalato Celestial, para eso debemos cumplir con ciertas condiciones. La primera es esperar 10 minutos tras la muerte de uno de cada uno para poder volver a invocarlos. La siguiente es la cantidad de flores celestiales, si hay un menos de 60 flores aparecerá el Dark Wonejo. La última es que haya más de 130 flores para que aparezca el Jalato Celestial. Estas son las condiciones y formas de invocar al Dark Wonejo Y el Jalato Celestial.</p>
+
+                                <p>Son combates muy simples, por lo que no tendrán problemas en emplear todo lo aprendido sobre el ecosistema y el combate.</p>
+
+                                <div style="display: flex; justify-content: center; align-items: flex-end; gap: 0px; text-align: center;">
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\3.png" style="width: 350px; height: auto;">
+                   </div>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\4.png" style="width: 450px; height: auto;">
+                   </div>
+                   </div>
+                                <p class="quest-reward">Recompensa: Título: Encarnado guerrero - Emote Reír.</p>
+                        
+                                    </div>
+                                
+                                
+                                <div class="quest" id="astrub">
+                                <div class="quest-header"><h2><center>1.6 - Llegar al Mundo de los Doce</h2></center></div>
+
+                                <center><div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\73.png" style="width: 800px; height: auto;">
+
+                                <p>Nos dirigiremos al zaap para terminar la primera parte del tutorial.</p>
+
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                     <img src="01Rii\72.png" style="width: 1000px; height: auto;"> 
+
+                                <p>¡Ya pareces preparado para ir a Astrub! Al llegar al zaap el Dark Wonejo tomará venganza y te empujará.</p>
+                                <p class="quest-reward">Recompensa: Ninguna</p>
+                            </div>
                 </div>
+                </div>
+                   
+                            
+                            <center><p>Espero que hayan disfrutado esta lectura y aprendizaje, el resto del contenido sigue en desarrollo. Y se irá publicando a medida que me dé la gana como siempre.</p>
+                            <img src="1raw.png" width="50%">
+                            <p>Atentamente: Drarios</p></center>
+                    
             </div>
         </section>
     </main>
 
     <script>
-
-    // ==================== FUNCIONALIDAD DE LA SIDEBAR ====================
-
-        // Scroll suave para los enlaces de la sidebar
         document.querySelectorAll('.sidebar-nav a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
@@ -987,7 +983,6 @@
             });
         });
 
-        // Resaltar la sección activa en la sidebar
         function highlightActiveSection() {
             const sections = document.querySelectorAll('.quest-container [id]');
             const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
@@ -1008,12 +1003,9 @@
             });
         }
 
-        // Escuchar el evento de scroll
         window.addEventListener('scroll', highlightActiveSection);
         window.addEventListener('load', highlightActiveSection);
-    
 
-    // Menú hamburguesa para móviles
         const hamburger = document.getElementById('hamburger');
         const menu = document.getElementById('menu');
 
@@ -1023,41 +1015,28 @@
             });
         }
 
-    document.addEventListener('DOMContentLoaded', function() {
-    // Fuerza el color rojo en todos los enlaces dentro de quest
-    const questLinks = document.querySelectorAll('.quest a, .quest-container a');
-    questLinks.forEach(link => {
-        link.style.setProperty('color', '#e00404', 'important');
-        link.style.setProperty('text-decoration', 'none', 'important');
-    });
-});
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        let darkMode = localStorage.getItem('darkMode') === 'true';
 
-// Modo oscuro
-const darkModeToggle = document.getElementById('darkModeToggle');
-let darkMode = localStorage.getItem('darkMode') === 'true';
+        if (darkMode) {
+            document.body.classList.add('dark-mode');
+            darkModeToggle.textContent = '☀️';
+        }
 
-// Aplicar modo oscuro si estaba activado
-if (darkMode) {
-    document.body.classList.add('dark-mode');
-    darkModeToggle.textContent = '☀️';
-}
-
-// Manejar el click
-darkModeToggle.addEventListener('click', function(e) {
-    e.preventDefault();
-    darkMode = !darkMode;
-    
-    if (darkMode) {
-        document.body.classList.add('dark-mode');
-        this.textContent = '☀️';
-    } else {
-        document.body.classList.remove('dark-mode');
-        this.textContent = '🌙';
-    }
-    
-    localStorage.setItem('darkMode', darkMode);
-});
-
-</script>
+        darkModeToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            darkMode = !darkMode;
+            
+            if (darkMode) {
+                document.body.classList.add('dark-mode');
+                this.textContent = '☀️';
+            } else {
+                document.body.classList.remove('dark-mode');
+                this.textContent = '🌙';
+            }
+            
+            localStorage.setItem('darkMode', darkMode);
+        });
+    </script>
 </body>
 </html>
